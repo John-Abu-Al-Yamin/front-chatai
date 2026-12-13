@@ -10,4 +10,8 @@ export default defineConfig({
     apply: "serve",
   },
   plugins: [react(), tailwindcss(), babel({presets: [reactCompilerPreset()]})],
+  server: {
+    host: true,
+    allowedHosts: ["sb-36uaui5vlyn7.vercel.run"],
+  },
 });
