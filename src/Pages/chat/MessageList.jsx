@@ -12,6 +12,7 @@ function MessageList({
   isPending = false,
   errorMessage = null,
   onRetry,
+  onSendSuggestion,
 }) {
   const bottomRef = useRef(null);
 
@@ -33,27 +34,48 @@ function MessageList({
       role="log"
       aria-live="polite"
       aria-label="Conversation messages"
-      className="flex flex-1 flex-col overflow-y-auto px-4 py-5 sm:px-6 sm:py-6"
+      className="message-list flex flex-1 flex-col overflow-y-auto px-4 py-5 sm:px-6 sm:py-6"
     >
       {isEmpty ? (
-        <div className="my-auto mx-auto w-full max-w-md surface-elevated p-6 text-center sm:p-8">
+        <div className="message-empty-state my-auto mx-auto w-full max-w-lg px-2 py-8 text-center sm:px-6 sm:py-10">
           <div
             aria-hidden="true"
-            className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-card border border-border bg-primary-tint text-primary"
+            className="welcome-icon mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full text-primary"
           >
-            <LuUtensilsCrossed className="h-6 w-6" />
+            <LuUtensilsCrossed className="h-7 w-7" />
           </div>
-          <h2 className="font-heading text-heading font-bold text-text-heading">
-            Welcome!
+          <h2 className="font-heading text-2xl font-bold tracking-tight text-text-heading sm:text-3xl">
+            What would you like to discover?
           </h2>
-          <p className="mt-2 text-body leading-description text-text-muted">
-            Ask me anything about our menu — dishes, ingredients, prices,
-            preparation details, or dietary options in English, Arabic, or
-            German.
+          <p className="mx-auto mt-3 max-w-md text-body leading-description text-text-muted sm:mt-4">
+            Explore our menu, discover delicious dishes, check ingredients,
+            prices, and dietary options. I&apos;m here to help!
           </p>
+          <div
+            role="group"
+            aria-label="Suggested questions"
+            className="mt-7 flex flex-wrap justify-center gap-2.5 sm:mt-8"
+          >
+            {[
+              "Show me the pizza menu",
+              "What are the vegetarian options?",
+              "Which dishes are spicy?",
+              "Show me the most popular dishes",
+            ].map((prompt) => (
+              <button
+                key={prompt}
+                type="button"
+                onClick={() => onSendSuggestion?.(prompt)}
+                disabled={isPending || !onSendSuggestion}
+                className="welcome-prompt-chip rounded-full px-4 py-2.5 text-sm-plus font-medium text-text-body disabled:cursor-not-allowed disabled:opacity-55"
+              >
+                {prompt}
+              </button>
+            ))}
+          </div>
         </div>
       ) : (
-        <div className="flex flex-col gap-card-gap">
+        <div className="flex flex-col gap-5 sm:gap-6">
           {messages.map((msg) =>
             msg.role === "assistant" ? (
               <AssistantMessage

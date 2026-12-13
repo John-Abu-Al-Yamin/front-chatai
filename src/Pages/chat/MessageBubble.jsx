@@ -10,17 +10,17 @@ function MessageBubble({
   const isUser = variant === "user";
 
   const bubbleClasses = isUser
-    ? "bg-gradient-primary text-text-on-primary rounded-bubble shadow-floating"
-    : "bg-surface border border-border rounded-bubble rounded-ss-md shadow-card text-text-body";
+    ? "message-bubble-user bg-gradient-primary text-text-on-primary rounded-bubble shadow-floating"
+    : "message-bubble-assistant text-text-body";
 
   return (
     <div
-      className={`max-w-[85%] sm:max-w-[78%] min-w-0 px-bubble-x py-bubble-y text-body leading-description ${bubbleClasses}`}
+      className={`message-enter min-w-0 max-w-[88%] px-bubble-x py-bubble-y text-body leading-description sm:max-w-[78%] ${bubbleClasses}`}
     >
       <div
         dir={dir}
         lang={lang}
-        className="text-start break-words whitespace-pre-wrap"
+        className="message-content text-start break-words whitespace-pre-wrap"
       >
         {children}
       </div>

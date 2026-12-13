@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useChat } from "../../hooks/useChat";
 import ChatHeader from "./ChatHeader";
 import ChatInput from "./ChatInput";
@@ -67,6 +67,35 @@ function ChatWindow() {
   const isSubmittingRef = useRef(false);
   const sessionIdRef = useRef(0);
   const messageSeqRef = useRef(0);
+
+  useEffect(() => {
+    const viewport = window.visualViewport;
+    const updateViewport = () => {
+      const height = viewport?.height ?? window.innerHeight;
+      const offsetTop = viewport?.offsetTop ?? 0;
+      document.documentElement.style.setProperty(
+        "--chat-viewport-height",
+        `${Math.round(height)}px`,
+      );
+      document.documentElement.style.setProperty(
+        "--chat-viewport-offset-top",
+        `${Math.round(offsetTop)}px`,
+      );
+    };
+
+    updateViewport();
+    viewport?.addEventListener("resize", updateViewport);
+    viewport?.addEventListener("scroll", updateViewport);
+    window.addEventListener("resize", updateViewport);
+
+    return () => {
+      viewport?.removeEventListener("resize", updateViewport);
+      viewport?.removeEventListener("scroll", updateViewport);
+      window.removeEventListener("resize", updateViewport);
+      document.documentElement.style.removeProperty("--chat-viewport-height");
+      document.documentElement.style.removeProperty("--chat-viewport-offset-top");
+    };
+  }, []);
 
   const sendRequest = ({ text, messageId, activeConversationId }) => {
     const activeSession = sessionIdRef.current;
@@ -199,7 +228,7 @@ function ChatWindow() {
     <main className="flex min-h-dvh w-full justify-center bg-app [background-image:var(--gradient-glow)] sm:px-4 sm:py-6">
       <section
         aria-label="Restaurant AI Menu Assistant"
-        className="flex h-dvh w-full max-w-chat flex-col overflow-hidden bg-app sm:h-[calc(100dvh-3rem)] sm:rounded-panel sm:border sm:border-border sm:bg-surface/65 sm:shadow-card"
+        className="chat-app-shell flex h-dvh w-full max-w-chat flex-col overflow-hidden sm:h-[calc(100dvh-3rem)] sm:rounded-panel"
       >
         <ChatHeader
           onNewChat={handleNewChat}
@@ -212,6 +241,7 @@ function ChatWindow() {
           isPending={isPending}
           errorMessage={errorMessage}
           onRetry={failedMessage ? handleRetry : null}
+          onSendSuggestion={handleSendMessage}
         />
 
         <ChatInput

@@ -5,7 +5,7 @@ import MessageBubble from "./MessageBubble";
  */
 function UserMessage({ content, isFailed = false }) {
   return (
-    <div className="flex flex-col items-end gap-1 self-end w-full">
+    <div className="message-row-user flex w-full flex-col items-end gap-1 self-end">
       <MessageBubble variant="user" dir="auto">
         {content}
       </MessageBubble>

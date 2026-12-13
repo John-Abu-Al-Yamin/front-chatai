@@ -1,5 +1,5 @@
-import { useRef, useState } from "react";
-import { LuSendHorizontal } from "react-icons/lu";
+import { useLayoutEffect, useRef, useState } from "react";
+import { LuSend } from "react-icons/lu";
 
 const MAX_TEXTAREA_HEIGHT_PX = 144;
 const MAX_MESSAGE_LENGTH = 2000;
@@ -18,6 +18,26 @@ function ChatInput({ onSend, isSending = false }) {
     element.style.height = "auto";
     element.style.height = `${Math.min(element.scrollHeight, MAX_TEXTAREA_HEIGHT_PX)}px`;
   };
+
+  useLayoutEffect(() => {
+    const textarea = textareaRef.current;
+    if (!textarea) return undefined;
+
+    resizeTextarea(textarea);
+    const parent = textarea.parentElement;
+    if (typeof ResizeObserver === "undefined" || !parent) return undefined;
+
+    let previousWidth = parent.getBoundingClientRect().width;
+    const observer = new ResizeObserver(() => {
+      const width = parent.getBoundingClientRect().width;
+      if (width !== previousWidth) {
+        previousWidth = width;
+        resizeTextarea(textarea);
+      }
+    });
+    observer.observe(parent);
+    return () => observer.disconnect();
+  }, []);
 
   const handleChange = (event) => {
     setText(event.target.value);
@@ -48,10 +68,10 @@ function ChatInput({ onSend, isSending = false }) {
   };
 
   return (
-    <div className="shrink-0 px-3 pt-2 pb-3 sm:px-6 sm:pb-5">
+    <div className="chat-input-dock shrink-0 px-3 pt-2 pb-3 sm:px-6 sm:pb-5">
       <form
         onSubmit={handleSubmit}
-        className="surface-glass flex items-end gap-2 rounded-panel p-2"
+        className="chat-input-shell flex items-end gap-2 rounded-panel p-2"
       >
         <textarea
           ref={textareaRef}
@@ -63,20 +83,20 @@ function ChatInput({ onSend, isSending = false }) {
           onKeyDown={handleKeyDown}
           aria-label="Ask a question about the menu"
           placeholder="Ask about dishes, ingredients, prices..."
-          className="min-h-12 max-h-36 min-w-0 flex-1 resize-none rounded-control border border-border bg-surface px-3.5 py-3 text-body leading-copy text-text-body placeholder:text-text-subtle focus:border-border-focus focus:ring-2 focus:ring-primary-soft/25 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus"
+          className="chat-input-textarea min-h-12 max-h-36 min-w-0 flex-1 resize-none rounded-control px-3.5 py-3 text-body leading-copy text-text-body placeholder:text-text-subtle"
         />
 
         <button
           type="submit"
           disabled={!canSend}
           aria-label="Send message"
-          className="bg-gradient-primary text-text-on-primary shadow-floating shadow-floating-hover inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-button px-4 font-semibold sm:px-5 cursor-pointer disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none"
+          className="chat-input-send bg-gradient-primary text-text-on-primary inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-button px-4 font-semibold sm:px-5 cursor-pointer disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none"
         >
-          <LuSendHorizontal
-            className="h-4 w-4 rtl:rotate-180"
+          <LuSend
+
+            className="h-5 w-5 rtl:rotate-180"
             aria-hidden="true"
           />
-          <span className="hidden sm:inline">Send</span>
         </button>
       </form>
     </div>
