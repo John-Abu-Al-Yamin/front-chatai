@@ -1,0 +1,86 @@
+import { useRef, useState } from "react";
+import { LuSendHorizontal } from "react-icons/lu";
+
+const MAX_TEXTAREA_HEIGHT_PX = 144;
+const MAX_MESSAGE_LENGTH = 2000;
+
+/**
+ * Floating glass input bar with multiline textarea and primary gradient send button.
+ */
+function ChatInput({ onSend, isSending = false }) {
+  const [text, setText] = useState("");
+  const textareaRef = useRef(null);
+
+  const canSend = text.trim().length > 0 && !isSending;
+
+  const resizeTextarea = (element) => {
+    if (!element) return;
+    element.style.height = "auto";
+    element.style.height = `${Math.min(element.scrollHeight, MAX_TEXTAREA_HEIGHT_PX)}px`;
+  };
+
+  const handleChange = (event) => {
+    setText(event.target.value);
+    resizeTextarea(event.target);
+  };
+
+  const submitMessage = () => {
+    if (!canSend) return;
+    const accepted = onSend(text);
+    if (accepted) {
+      setText("");
+      if (textareaRef.current) {
+        textareaRef.current.style.height = "auto";
+      }
+    }
+  };
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    submitMessage();
+  };
+
+  const handleKeyDown = (event) => {
+    if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) {
+      event.preventDefault();
+      submitMessage();
+    }
+  };
+
+  return (
+    <div className="shrink-0 px-3 pt-2 pb-3 sm:px-6 sm:pb-5">
+      <form
+        onSubmit={handleSubmit}
+        className="surface-glass flex items-end gap-2 rounded-panel p-2"
+      >
+        <textarea
+          ref={textareaRef}
+          rows={1}
+          dir="auto"
+          value={text}
+          maxLength={MAX_MESSAGE_LENGTH}
+          onChange={handleChange}
+          onKeyDown={handleKeyDown}
+          aria-label="Ask a question about the menu"
+          placeholder="Ask about dishes, ingredients, prices..."
+          className="min-h-12 max-h-36 min-w-0 flex-1 resize-none rounded-control border border-border bg-surface px-3.5 py-3 text-body leading-copy text-text-body placeholder:text-text-subtle focus:border-border-focus focus:ring-2 focus:ring-primary-soft/25 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus"
+        />
+
+        <button
+          type="submit"
+          disabled={!canSend}
+          aria-label="Send message"
+          className="bg-gradient-primary text-text-on-primary shadow-floating shadow-floating-hover inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-button px-4 font-semibold sm:px-5 cursor-pointer disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none"
+        >
+          <LuSendHorizontal
+            className="h-4 w-4 rtl:rotate-180"
+            aria-hidden="true"
+          />
+          <span className="hidden sm:inline">Send</span>
+        </button>
+      </form>
+    </div>
+  );
+}
+
+export default ChatInput;

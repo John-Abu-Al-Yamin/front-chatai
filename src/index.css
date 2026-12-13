@@ -1,0 +1,383 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+
+/* =====================================================================
+   PREMIUM AI CHAT — SOFT GLASSMORPHISM DESIGN SYSTEM
+   Light theme · Athena deep navy + ocean blues · Cool blue surfaces
+   Primary palette: #224C65 · #1D5A7A · #27688B · #FFFFFF
+   ===================================================================== */
+
+@theme {
+  /* ==============================
+     COLORS
+  ============================== */
+
+  /* Brand */
+  --color-primary: #224c65; /* Athena Deep Navy Blue */
+  --color-primary-soft: #27688b; /* Mediterranean Blue */
+  --color-primary-tint: #e7f2f7; /* Light Mediterranean wash */
+  --color-ink: #17384c; /* Deep navy ink */
+
+  /* Backgrounds & surfaces */
+  --color-app: #f4f8fa; /* Cool blue app background */
+  --color-surface: #ffffff; /* Card surface */
+  --color-surface-glass: rgba(255, 255, 255, 0.72); /* Glass surface */
+  --color-surface-tint: #e9f2f6; /* Subtle ocean wash */
+  --color-surface-hover: #f8fbfd; /* Hover state on surfaces */
+
+  /* Borders */
+  --color-border: #dce8ee;
+  --color-border-strong: #c4d7e1;
+  --color-border-glass: rgba(255, 255, 255, 0.65);
+  --color-border-focus: #27688b; /* Mediterranean Blue */
+
+  /* Accents */
+  --color-accent-saffron: #27688b; /* Mediterranean Blue */
+  --color-accent-mint: #1d5a7a; /* Ocean Blue */
+  --color-accent-pink: #224c65; /* Deep Navy Blue */
+
+  /* Text (all AA-compliant on app background and white unless noted) */
+  --color-text-heading: #224c65; /* Deep Navy — ≈ 9.2:1 on white */
+  --color-text-body: #3e5a6a; /* ≈ 7.3:1 on white */
+  --color-text-muted: #5b7482; /* ≈ 4.9:1 on white */
+  --color-text-subtle: #617a87; /* ≈ 4.5:1 — large text, icons, placeholders */
+  --color-text-disabled: #afc0c9;
+  --color-text-on-primary: #ffffff;
+  --color-text-link: #1d5a7a; /* Ocean Blue */
+
+  /* Status (functional semantic colors, kept for clear feedback) */
+  --color-success: #0e8a72; /* ≈ 4.6:1 on white */
+  --color-success-soft: #39c6a5;
+  --color-success-tint: #e8f8f4;
+  --color-warning: #9a6400; /* ≈ 5:1 on white */
+  --color-warning-soft: #f4b13e;
+  --color-warning-tint: #fef4e0;
+  --color-danger: #c8321f; /* ≈ 5.1:1 on white */
+  --color-danger-tint: #fdeceb;
+
+  /* Chat */
+  --color-bubble-user: #224c65;
+  --color-bubble-assistant: #ffffff;
+
+  /* ==============================
+     TYPOGRAPHY
+  ============================== */
+
+  --font-heading: "Bricolage Grotesque", "IBM Plex Sans Arabic", "Inter",
+    system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-sans: "Inter", "IBM Plex Sans Arabic", system-ui, -apple-system,
+    "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-arabic: "IBM Plex Sans Arabic", "Inter", "Noto Sans Arabic", Tahoma,
+    system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --text-2xs: 11px;
+  --text-step-label: 12px;
+  --text-section-label: 12px;
+  --text-xs-plus: 13px;
+  --text-sm-plus: 14px;
+  --text-body: 15px;
+  --text-congrats: 15px;
+  --text-card-title: 18px;
+  --text-price-lg: 18px;
+  --text-heading: 24px;
+  --text-total-price: 28px;
+  --text-review-title-xs: 28px;
+  --text-review-title-sm: 32px;
+  --text-review-title: 36px;
+  --text-hero-price-xs: 28px;
+  --text-hero-price-sm: 34px;
+  --text-hero-price-lg: 52px;
+
+  --leading-body: 18.5px;
+  --leading-copy: 1.4;
+  --leading-description: 1.55;
+
+  --tracking-badge: 0.01em;
+  --tracking-tight-ui: -0.01em;
+  --tracking-tight-lg: -0.02em;
+  --tracking-tight-xl: -0.03em;
+  --tracking-label: 0.08em;
+  --tracking-step: 0.12em;
+
+  /* ==============================
+     SPACING
+  ============================== */
+
+  --spacing-container-padding: 15px;
+  --spacing-card-gap: 15px;
+  --spacing-section-gap: 24px;
+  --spacing-bubble-x: 16px;
+  --spacing-bubble-y: 12px;
+  --spacing-summary-padding: 61.5px;
+  --spacing-summary-column: 52.5px;
+
+  /* ==============================
+     CONTAINER SIZES
+  ============================== */
+
+  --container-builder: 1440px;
+  --container-chat: 760px;
+  --container-card: 260px;
+  --container-summary-list: 552px;
+
+  /* ==============================
+     BORDER RADIUS
+  ============================== */
+
+  --radius-control: 12px;
+  --radius-button: 14px;
+  --radius-bubble: 18px;
+  --radius-card: 20px;
+  --radius-panel: 24px;
+  --radius-pill: 9999px;
+
+  /* ==============================
+     SHADOWS
+  ============================== */
+
+  --shadow-none: none;
+  --shadow-card: 0 8px 30px rgba(34, 76, 101, 0.1);
+  --shadow-card-hover: 0 12px 36px rgba(34, 76, 101, 0.14);
+  --shadow-floating: 0 12px 35px rgba(29, 90, 122, 0.24);
+  --shadow-floating-hover: 0 16px 42px rgba(29, 90, 122, 0.32);
+  --shadow-inset-glass: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+
+  /* ==============================
+     TRANSITIONS (easing)
+  ============================== */
+
+  --ease-soft: cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+/* ==============================
+   TRANSITIONS, GRADIENTS & COMPONENT DIMENSIONS
+============================== */
+
+:root {
+  /* Motion: 200–300ms ease */
+  --duration-fast: 200ms;
+  --duration-base: 250ms;
+  --duration-slow: 300ms;
+  --transition-base: var(--duration-fast) ease;
+  --transition-smooth: var(--duration-slow) ease;
+
+  /* Gradients */
+  --gradient-primary: linear-gradient(
+    135deg,
+    #224c65 0%,
+    #1d5a7a 55%,
+    #27688b 100%
+  );
+  --gradient-primary-hover: linear-gradient(
+    135deg,
+    #1d5a7a 0%,
+    #27688b 55%,
+    #224c65 100%
+  );
+  --gradient-glow: radial-gradient(
+    60% 50% at 50% 0%,
+    rgba(39, 104, 139, 0.16),
+    transparent 70%
+  );
+
+  /* Glass */
+  --glass-blur: 14px;
+
+  /* Controls */
+  --button-height-min: 48px;
+  --button-height-max: 52px;
+  --button-next-width: 266px;
+  --button-next-height: 48px;
+  --button-checkout-width: 486px;
+  --button-checkout-height: 52px;
+  --summary-tile-size: 42.5px;
+  --badge-height: 20px;
+
+  --border-width-thin: 1px;
+  --border-width-selected: 2px;
+
+  /* Focus ring */
+  --focus-ring: 0 0 0 3px rgba(39, 104, 139, 0.35);
+}
+
+/* ==============================
+   MAIN PAGE CONTAINER
+============================== */
+
+:root {
+  --page-max-width: var(--container-builder);
+  --page-padding-inline: var(--spacing-container-padding);
+  --page-padding-block: 24px;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --page-padding-inline: 24px;
+    --page-padding-block: 32px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --page-padding-inline: 32px;
+    --page-padding-block: 40px;
+  }
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --page-padding-inline: 40px;
+  }
+}
+
+.page-container {
+  width: 100%;
+  max-width: calc(var(--page-max-width) + (var(--page-padding-inline) * 2));
+  margin-inline: auto;
+  padding-inline: var(--page-padding-inline);
+  padding-block: var(--page-padding-block);
+}
+
+/* ==============================
+   GLOBAL BASE
+============================== */
+
+html {
+  background-color: var(--color-app);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text-body);
+  background-color: var(--color-app);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Arabic / RTL */
+:lang(ar),
+[dir="rtl"] {
+  font-family: var(--font-arabic);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-heading);
+  letter-spacing: var(--tracking-tight-ui);
+}
+
+h1,
+h2 {
+  font-weight: var(--font-weight-bold);
+}
+
+:lang(ar) :is(h1, h2, h3, h4, h5, h6),
+[dir="rtl"] :is(h1, h2, h3, h4, h5, h6) {
+  letter-spacing: 0;
+}
+
+a {
+  color: var(--color-text-link);
+}
+
+button {
+  font-weight: var(--font-weight-semibold);
+}
+
+::selection {
+  background-color: var(--color-primary-tint);
+  color: var(--color-primary);
+}
+
+::placeholder {
+  color: var(--color-text-subtle);
+  opacity: 1;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+
+/* Smooth interactions on interactive elements */
+a,
+button,
+input,
+textarea,
+select,
+summary,
+[role="button"],
+[role="tab"] {
+  transition:
+    color var(--transition-base),
+    background-color var(--transition-base),
+    border-color var(--transition-base),
+    box-shadow var(--transition-base),
+    transform var(--transition-base),
+    opacity var(--transition-base);
+}
+
+/* Subtle, themed scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border-strong) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==============================
+   REUSABLE DESIGN-SYSTEM UTILITIES
+   (opt-in; they do nothing until a class is applied)
+============================== */
+
+@utility bg-gradient-primary {
+  background-image: var(--gradient-primary);
+}
+
+@utility surface-glass {
+  background-color: var(--color-surface-glass);
+  border: var(--border-width-thin) solid var(--color-border-glass);
+  box-shadow: var(--shadow-card), var(--shadow-inset-glass);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+}
+
+@utility surface-elevated {
+  background-color: var(--color-surface);
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  transition:
+    box-shadow var(--transition-smooth),
+    transform var(--transition-smooth);
+}
+
+@utility shadow-floating-hover {
+  &:hover {
+    box-shadow: var(--shadow-floating-hover);
+    transform: translateY(-1px);
+  }
+}
