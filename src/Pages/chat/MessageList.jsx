@@ -5,15 +5,58 @@ import AssistantMessage from "./AssistantMessage";
 import TypingIndicator from "./TypingIndicator";
 import UserMessage from "./UserMessage";
 
-const SUGGESTION_KEYS = [
+const FALLBACK_SUGGESTION_KEYS = [
   "chat.suggestions.showPizza",
   "chat.suggestions.vegetarian",
   "chat.suggestions.spicy",
   "chat.suggestions.popular",
 ];
 
+function SuggestionChips({
+  suggestions = [],
+  onSend,
+  isPending = false,
+  loading = false,
+  error = false,
+  label,
+}) {
+  const { t } = useTranslation();
+  const showFallback = !loading && !error && suggestions.length === 0;
+  const items = suggestions.length > 0
+    ? suggestions.map((s) => ({ key: s.text, text: s.text }))
+    : showFallback
+      ? FALLBACK_SUGGESTION_KEYS.map((key) => ({ key, text: t(key) }))
+      : [];
+
+  return (
+    <div className="w-full">
+      {label ? <p className="mb-2 px-1 text-2xs font-semibold uppercase tracking-[0.14em] text-text-subtle">{label}</p> : null}
+      <div role="group" aria-label={t("chat.suggestedQuestions")} className="flex flex-wrap gap-2.5">
+        {loading
+          ? Array.from({ length: 4 }).map((_, i) => (
+              <span key={i} className="welcome-prompt-chip h-10 w-32 animate-pulse rounded-full" aria-hidden="true" />
+            ))
+          : items.map((item) => (
+              <button
+                key={item.key}
+                type="button"
+                onClick={() => onSend?.(item.text)}
+                disabled={isPending || !onSend}
+                className="welcome-prompt-chip rounded-full px-4 py-2.5 text-sm-plus font-medium text-text-body disabled:cursor-not-allowed disabled:opacity-55"
+              >
+                {item.text}
+              </button>
+            ))}
+      </div>
+      {error && !loading ? (
+        <p className="mt-2 px-1 text-xs-plus text-text-muted">{t("chat.suggestionsUnavailable")}</p>
+      ) : null}
+    </div>
+  );
+}
+
 /**
- * Chronological scrollable message list with empty state, typing indicator, and error retry.
+ * Chronological scrollable message list with welcome state, dynamic suggestions, typing indicator, and error retry.
  */
 function MessageList({
   messages = [],
@@ -21,6 +64,9 @@ function MessageList({
   errorMessage = null,
   onRetry,
   onSendSuggestion,
+  suggestions = [],
+  suggestionsLoading = false,
+  suggestionsError = false,
 }) {
   const { t } = useTranslation();
   const bottomRef = useRef(null);
@@ -29,14 +75,12 @@ function MessageList({
     const prefersReducedMotion =
       typeof window !== "undefined" &&
       window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-
-    bottomRef.current?.scrollIntoView({
-      behavior: prefersReducedMotion ? "auto" : "smooth",
-      block: "end",
-    });
-  }, [messages, isPending, errorMessage]);
+    bottomRef.current?.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "end" });
+  }, [messages, isPending, errorMessage, suggestions]);
 
   const isEmpty = messages.length === 0 && !isPending && !errorMessage;
+  const lastMessage = messages[messages.length - 1];
+  const showFollowUps = !isEmpty && !isPending && lastMessage?.role === "assistant" && (suggestions.length > 0 || suggestionsError);
 
   return (
     <div
@@ -47,10 +91,7 @@ function MessageList({
     >
       {isEmpty ? (
         <div className="message-empty-state my-auto mx-auto w-full max-w-lg px-2 py-8 text-center sm:px-6 sm:py-10">
-          <div
-            aria-hidden="true"
-            className="welcome-icon mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full text-primary"
-          >
+          <div aria-hidden="true" className="welcome-icon mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full text-primary">
             <LuUtensilsCrossed className="h-7 w-7" />
           </div>
           <h2 className="font-heading text-2xl font-bold tracking-tight text-text-heading sm:text-3xl">
@@ -59,26 +100,15 @@ function MessageList({
           <p className="mx-auto mt-3 max-w-md text-body leading-description text-text-muted sm:mt-4">
             {t("chat.welcomeDescription")}
           </p>
-          <div
-            role="group"
-            aria-label={t("chat.suggestedQuestions")}
-            className="mt-7 flex flex-wrap justify-center gap-2.5 sm:mt-8"
-          >
-            {SUGGESTION_KEYS.map((key) => {
-              const prompt = t(key);
-
-              return (
-                <button
-                  key={key}
-                  type="button"
-                  onClick={() => onSendSuggestion?.(prompt)}
-                  disabled={isPending || !onSendSuggestion}
-                  className="welcome-prompt-chip rounded-full px-4 py-2.5 text-sm-plus font-medium text-text-body disabled:cursor-not-allowed disabled:opacity-55"
-                >
-                  {prompt}
-                </button>
-              );
-            })}
+          <div className="mt-7 sm:mt-8">
+            <SuggestionChips
+              suggestions={suggestions}
+              onSend={onSendSuggestion}
+              isPending={isPending}
+              loading={suggestionsLoading}
+              error={suggestionsError}
+              label={t("chat.suggestedQuestions")}
+            />
           </div>
         </div>
       ) : (
@@ -90,17 +120,15 @@ function MessageList({
                 content={msg.content}
                 language={msg.language}
                 images={msg.images}
+                referencedDishes={msg.referencedDishes}
+                imageRequested={msg.imageRequested}
               />
             ) : (
-              <UserMessage
-                key={msg.id}
-                content={msg.content}
-                isFailed={msg.status === "error"}
-              />
+              <UserMessage key={msg.id} content={msg.content} isFailed={msg.status === "error"} />
             ),
           )}
 
-          {isPending ? <TypingIndicator /> : null}
+          {isPending && (!lastMessage || lastMessage.role !== "assistant" || !(typeof lastMessage.content === "string" && lastMessage.content.trim())) ? <TypingIndicator /> : null}
 
           {errorMessage && !isPending ? (
             <div
@@ -108,10 +136,7 @@ function MessageList({
               className="flex flex-wrap items-center justify-between gap-3 rounded-card border border-danger/25 bg-danger-tint px-4 py-3 text-sm-plus text-danger"
             >
               <div className="flex min-w-0 items-start gap-2.5 text-start">
-                <LuCircleAlert
-                  className="mt-0.5 h-4 w-4 shrink-0"
-                  aria-hidden="true"
-                />
+                <LuCircleAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                 <span className="min-w-0 break-words">{errorMessage}</span>
               </div>
               {onRetry ? (
@@ -124,6 +149,18 @@ function MessageList({
                   <span>{t("chat.retry")}</span>
                 </button>
               ) : null}
+            </div>
+          ) : null}
+
+          {showFollowUps ? (
+            <div className="ms-10 max-w-[88%] sm:ms-11 sm:max-w-[78%]">
+              <SuggestionChips
+                suggestions={suggestions.slice(0, 3)}
+                onSend={onSendSuggestion}
+                isPending={isPending}
+                error={suggestionsError}
+                label={t("chat.followUpLabel")}
+              />
             </div>
           ) : null}
         </div>

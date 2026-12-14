@@ -86,8 +86,12 @@
       "closePreview": "Close image preview",
       "unavailable": "Image unavailable.",
       "unavailableNamed": "Image of {{name}} is unavailable.",
-      "responseTable": "Response table"
-    }
+      "responseTable": "Response table",
+      "previous": "Previous image",
+      "next": "Next image"
+    },
+    "suggestionsUnavailable": "Suggestions are unavailable right now. You can still type your question below.",
+    "followUpLabel": "You might also ask"
   },
   "menu": {
     "eyebrow": "Athena Greek Taverna",
@@ -163,6 +167,23 @@
         "name": "King Prawns Saganaki",
         "description": "King prawns simmered in red sauce with feta cheese and ouzo, topped with mozzarella and baked."
       }
+    },
+    "preparation": "Preparation",
+    "dietaryLabel": "Dietary information",
+    "characteristics": "Good to know",
+    "allergensContains": "Contains",
+    "allergensMayContain": "May contain",
+    "allergensUnverified": "Allergen information is not verified. Please ask our staff before ordering.",
+    "course": {
+      "starter": "Starter",
+      "main": "Main",
+      "dessert": "Dessert",
+      "drink": "Drink"
+    },
+    "prep": {
+      "method": "Method",
+      "sauce": "Sauce",
+      "cookingStyle": "Style"
     }
   }
 }

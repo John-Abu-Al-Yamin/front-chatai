@@ -13,7 +13,7 @@
     "logoAlt": "Logo der Athena Greek Taverna",
     "main": "Hauptnavigation",
     "story": "Unsere Geschichte",
-    "table": "Die Tafel",
+    "ask Ai": "Die Tafel",
     "menu": "Speisekarte",
     "tagline": "Ein Hauch von Griechenland"
   },
@@ -86,8 +86,12 @@
       "closePreview": "Bildvorschau schließen",
       "unavailable": "Bild nicht verfügbar.",
       "unavailableNamed": "Bild von {{name}} ist nicht verfügbar.",
-      "responseTable": "Antworttabelle"
-    }
+      "responseTable": "Antworttabelle",
+      "previous": "Vorheriges Bild",
+      "next": "Nächstes Bild"
+    },
+    "suggestionsUnavailable": "Vorschläge sind gerade nicht verfügbar. Sie können Ihre Frage unten trotzdem eingeben.",
+    "followUpLabel": "Das könnte Sie auch interessieren"
   },
   "menu": {
     "eyebrow": "Athena Greek Taverna",
@@ -163,6 +167,23 @@
         "name": "Königsgarnelen Saganaki",
         "description": "Königsgarnelen in roter Sauce mit Fetakäse und Ouzo, mit Mozzarella überbacken."
       }
+    },
+    "preparation": "Zubereitung",
+    "dietaryLabel": "Ernährungsinformationen",
+    "characteristics": "Gut zu wissen",
+    "allergensContains": "Enthält",
+    "allergensMayContain": "Kann enthalten",
+    "allergensUnverified": "Allergeninformationen sind nicht bestätigt. Bitte fragen Sie unser Personal vor der Bestellung.",
+    "course": {
+      "starter": "Vorspeise",
+      "main": "Hauptgericht",
+      "dessert": "Dessert",
+      "drink": "Getränk"
+    },
+    "prep": {
+      "method": "Zubereitungsart",
+      "sauce": "Sauce",
+      "cookingStyle": "Stil"
     }
   }
 }

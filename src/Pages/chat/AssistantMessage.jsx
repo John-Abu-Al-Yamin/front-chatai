@@ -3,8 +3,10 @@ import { useTranslation } from "react-i18next";
 import { LuSparkles } from "react-icons/lu";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import { getLanguageDirection } from "../../i18n";
 import MessageBubble from "./MessageBubble";
 import DishImageGallery from "./DishImageGallery";
+import DishCard from "./DishCard";
 
 function groupDishImages(images = []) {
   const groups = [];
@@ -27,29 +29,31 @@ function groupDishImages(images = []) {
   return groups;
 }
 
-function AssistantMessage({ content, language, images }) {
+function AssistantMessage({ content, language, images, referencedDishes = [], imageRequested = false }) {
   const { t } = useTranslation();
-  const direction =
-    language?.toLowerCase().startsWith("ar") ? "rtl" : language ? "ltr" : "auto";
+  const lang = typeof language === "string" && language ? language.split("-")[0].toLowerCase() : null;
+  const direction = lang ? getLanguageDirection(lang) : "auto";
 
-  const dishGroups = useMemo(
-    () => groupDishImages(Array.isArray(images) ? images : []),
-    [images],
-  );
+  const dishGroups = useMemo(() => groupDishImages(Array.isArray(images) ? images : []), [images]);
+  const photoCards = useMemo(() => {
+    const list = Array.isArray(referencedDishes) ? referencedDishes : [];
+    const seen = new Set();
+    return list.filter((d) => {
+      const key = d?.id || d?.name;
+      if (!key || seen.has(key)) return false;
+      const hasImages = Array.isArray(d?.images) && d.images.some((img) => img && typeof img.url === "string" && img.url.trim());
+      if (!hasImages) return false;
+      seen.add(key);
+      return true;
+    });
+  }, [referencedDishes]);
 
   return (
     <div className="flex items-start gap-2.5 self-start w-full">
-      <span
-        aria-hidden="true"
-        className="assistant-mark mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-control text-primary"
-      >
+      <span aria-hidden="true" className="assistant-mark mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-control text-primary">
         <LuSparkles className="h-4 w-4" />
       </span>
-      <MessageBubble
-        variant="assistant"
-        dir={direction}
-        lang={language || undefined}
-      >
+      <MessageBubble variant="assistant" dir={direction} lang={lang || undefined}>
         <div className="assistant-markdown">
           <ReactMarkdown
             remarkPlugins={[remarkGfm]}
@@ -82,11 +86,13 @@ function AssistantMessage({ content, language, images }) {
         {dishGroups.length > 0 ? (
           <div className="assistant-dish-cards mt-4">
             {dishGroups.map((group) => (
-              <DishImageGallery
-                key={group.key}
-                dishName={group.name}
-                images={group.images}
-              />
+              <DishImageGallery key={group.key} dishName={group.name} images={group.images} />
+            ))}
+          </div>
+        ) : !imageRequested && photoCards.length > 0 ? (
+          <div className="assistant-dish-cards mt-4">
+            {photoCards.map((dish) => (
+              <DishCard key={dish.id || dish.name} dish={dish} />
             ))}
           </div>
         ) : null}

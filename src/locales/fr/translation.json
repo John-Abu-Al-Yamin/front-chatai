@@ -86,8 +86,12 @@
       "closePreview": "Fermer l'aperçu de l'image",
       "unavailable": "Image indisponible.",
       "unavailableNamed": "L'image de {{name}} est indisponible.",
-      "responseTable": "Tableau de réponse"
-    }
+      "responseTable": "Tableau de réponse",
+      "previous": "Image précédente",
+      "next": "Image suivante"
+    },
+    "suggestionsUnavailable": "Les suggestions ne sont pas disponibles pour le moment. Vous pouvez tout de même saisir votre question ci-dessous.",
+    "followUpLabel": "Vous pourriez aussi demander"
   },
   "menu": {
     "eyebrow": "Athena Greek Taverna",
@@ -163,6 +167,23 @@
         "name": "Gambas saganaki",
         "description": "Gambas mijotées dans une sauce rouge avec feta et ouzo, gratinées à la mozzarella."
       }
+    },
+    "preparation": "Préparation",
+    "dietaryLabel": "Informations alimentaires",
+    "characteristics": "Bon à savoir",
+    "allergensContains": "Contient",
+    "allergensMayContain": "Peut contenir",
+    "allergensUnverified": "Les informations sur les allergènes ne sont pas vérifiées. Veuillez demander à notre personnel avant de commander.",
+    "course": {
+      "starter": "Entrée",
+      "main": "Plat principal",
+      "dessert": "Dessert",
+      "drink": "Boisson"
+    },
+    "prep": {
+      "method": "Méthode",
+      "sauce": "Sauce",
+      "cookingStyle": "Style"
     }
   }
 }

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useChat } from "../../hooks/useChat";
+import { useWelcomeSuggestions } from "../../hooks/useChat";
+import { sendMessage } from "../../api/chat.api";
 import ChatHeader from "./ChatHeader";
 import ChatInput from "./ChatInput";
 import MessageList from "./MessageList";
@@ -25,65 +26,79 @@ function getFriendlyErrorMessage(t, error, serverMessage = null) {
   if (!error) {
     return serverMessage || t("chat.errors.generic");
   }
-
-  if (!error.response) {
+  if (error?.name === "AbortError") return null;
+  if (error?.response) {
+    const { status, data } = error.response;
+    if (status === 400) return extractSafeValidationMessage(data) || t("chat.errors.invalid");
+    if (status === 404) return t("chat.errors.notFound");
+    if (status >= 500) return t("chat.errors.server");
+    return t("chat.errors.generic");
+  }
+  if (typeof error?.statusCode === "number") {
+    if (error.statusCode === 400) return error.message || t("chat.errors.invalid");
+    if (error.statusCode === 404) return t("chat.errors.notFound");
+    if (error.statusCode >= 500) return t("chat.errors.server");
+  }
+  if (error instanceof TypeError || /network|fetch/i.test(error?.message || "")) {
     return t("chat.errors.network");
   }
+  return serverMessage || t("chat.errors.generic");
+}
 
-  const { status, data } = error.response;
-
-  if (status === 400) {
-    return extractSafeValidationMessage(data) || t("chat.errors.invalid");
-  }
-
-  if (status === 404) {
-    return t("chat.errors.notFound");
-  }
-
-  if (status >= 500) {
-    return t("chat.errors.server");
-  }
-
-  return t("chat.errors.generic");
+function normalizeSuggestions(items) {
+  if (!Array.isArray(items)) return [];
+  const seen = new Set();
+  return items
+    .map((item) => {
+      const text = typeof item?.text === "string" ? item.text.trim() : "";
+      if (!text) return null;
+      const key = text.toLowerCase();
+      if (seen.has(key)) return null;
+      seen.add(key);
+      return { text, category: typeof item?.category === "string" ? item.category : "general" };
+    })
+    .filter(Boolean)
+    .slice(0, 4);
 }
 
 /**
- * Main restaurant AI chat container managing active conversationId and session messages.
+ * Main restaurant AI chat container managing conversationId, messages, and Theo suggestions.
+ * Uses the standard /chat request/response endpoint for assistant replies.
  */
 function ChatWindow() {
-  const { t } = useTranslation();
-  const { mutate: sendChatMessage, isPending, reset: resetMutation } = useChat();
+  const { t, i18n } = useTranslation();
+  const appLanguage = (i18n.resolvedLanguage || i18n.language || "en").split("-")[0].toLowerCase();
+  const {
+    data: welcomeData,
+    isLoading: isWelcomeLoading,
+    isError: isWelcomeError,
+  } = useWelcomeSuggestions(appLanguage);
 
   const [conversationId, setConversationId] = useState(null);
   const [messages, setMessages] = useState([]);
   const [errorMessage, setErrorMessage] = useState(null);
   const [failedMessage, setFailedMessage] = useState(null);
   const [inputResetKey, setInputResetKey] = useState(0);
+  const [activeSuggestions, setActiveSuggestions] = useState(null);
+  const [isPending, setIsPending] = useState(false);
 
   const isSubmittingRef = useRef(false);
   const sessionIdRef = useRef(0);
   const messageSeqRef = useRef(0);
+  const abortControllerRef = useRef(null);
 
   useEffect(() => {
     const viewport = window.visualViewport;
     const updateViewport = () => {
       const height = viewport?.height ?? window.innerHeight;
       const offsetTop = viewport?.offsetTop ?? 0;
-      document.documentElement.style.setProperty(
-        "--chat-viewport-height",
-        `${Math.round(height)}px`,
-      );
-      document.documentElement.style.setProperty(
-        "--chat-viewport-offset-top",
-        `${Math.round(offsetTop)}px`,
-      );
+      document.documentElement.style.setProperty("--chat-viewport-height", `${Math.round(height)}px`);
+      document.documentElement.style.setProperty("--chat-viewport-offset-top", `${Math.round(offsetTop)}px`);
     };
-
     updateViewport();
     viewport?.addEventListener("resize", updateViewport);
     viewport?.addEventListener("scroll", updateViewport);
     window.addEventListener("resize", updateViewport);
-
     return () => {
       viewport?.removeEventListener("resize", updateViewport);
       viewport?.removeEventListener("scroll", updateViewport);
@@ -93,75 +108,103 @@ function ChatWindow() {
     };
   }, []);
 
-  const sendRequest = ({ text, messageId, activeConversationId }) => {
+  useEffect(() => {
+    return () => {
+      abortControllerRef.current?.abort();
+    };
+  }, []);
+
+  const welcomeSuggestions = normalizeSuggestions(welcomeData?.suggestedQuestions);
+  const showWelcome = messages.length === 0 && !isPending && !errorMessage;
+  const suggestionsForDisplay = showWelcome
+    ? welcomeSuggestions
+    : normalizeSuggestions(activeSuggestions).slice(0, 3);
+
+  const sendRequest = async ({ text, messageId, activeConversationId }) => {
     const activeSession = sessionIdRef.current;
     isSubmittingRef.current = true;
+    setIsPending(true);
 
-    sendChatMessage(
-      {
-        message: text,
-        conversationId: activeConversationId,
-      },
-      {
-        onSuccess: (data) => {
-          if (sessionIdRef.current !== activeSession) return;
+    const controller = new AbortController();
+    abortControllerRef.current = controller;
 
-          if (!data || data.success === false || typeof data.reply !== "string") {
-            const safeMsg = extractSafeValidationMessage(data);
-            setFailedMessage({ id: messageId, text });
-            setMessages((prev) =>
-              prev.map((m) =>
-                m.id === messageId ? { ...m, status: "error" } : m,
-              ),
-            );
-            setErrorMessage(getFriendlyErrorMessage(t, null, safeMsg));
-            return;
-          }
+    try {
+      const result = await sendMessage(
+        { message: text, conversationId: activeConversationId },
+        { signal: controller.signal },
+      );
 
-          if (data.conversationId) {
-            setConversationId((prev) => prev ?? data.conversationId);
-          }
+      if (sessionIdRef.current !== activeSession) return;
 
-          messageSeqRef.current += 1;
-          const assistantMessage = {
-            id: `msg-${activeSession}-${messageSeqRef.current}`,
-            role: "assistant",
-            content: data.reply,
-            language: data.language || null,
-            images: Array.isArray(data.images) ? data.images : [],
-            status: "sent",
-          };
+      const reply =
+        typeof result?.reply === "string"
+          ? result.reply
+          : typeof result?.message === "string"
+            ? result.message
+            : "";
 
-          setMessages((prev) =>
-            prev
-              .map((m) => (m.id === messageId ? { ...m, status: "sent" } : m))
-              .concat(assistantMessage),
-          );
-          setFailedMessage(null);
-          setErrorMessage(null);
+      if (!result || result.success === false || !reply) {
+        const safeMsg = extractSafeValidationMessage(result);
+        setMessages((prev) =>
+          prev.map((m) => (m.id === messageId ? { ...m, status: "error" } : m)),
+        );
+        setFailedMessage({ id: messageId, text });
+        setErrorMessage(getFriendlyErrorMessage(t, null, safeMsg));
+        setActiveSuggestions(null);
+        return;
+      }
+
+      if (result.conversationId) {
+        setConversationId((prev) => prev ?? result.conversationId);
+      }
+
+      messageSeqRef.current += 1;
+      const assistantMessageId = `msg-${activeSession}-${messageSeqRef.current}`;
+
+      setMessages((prev) => [
+        ...prev.map((m) => (m.id === messageId ? { ...m, status: "sent" } : m)),
+        {
+          id: assistantMessageId,
+          role: "assistant",
+          content: reply,
+          language: typeof result.language === "string" ? result.language : null,
+          images: Array.isArray(result.images) ? result.images : [],
+          referencedDishes: Array.isArray(result.referencedDishes) ? result.referencedDishes : [],
+          imageRequested: Boolean(result.imageRequested),
+          status: "sent",
         },
-        onError: (error) => {
-          if (sessionIdRef.current !== activeSession) return;
+      ]);
+      setActiveSuggestions(normalizeSuggestions(result.suggestedQuestions).slice(0, 3));
+      setFailedMessage(null);
+      setErrorMessage(null);
+    } catch (error) {
+      if (sessionIdRef.current !== activeSession) return;
+      if (
+        error?.name === "AbortError" ||
+        error?.name === "CanceledError" ||
+        error?.code === "ERR_CANCELED"
+      ) {
+        return;
+      }
 
-          setFailedMessage({ id: messageId, text });
-          setMessages((prev) =>
-            prev.map((m) =>
-              m.id === messageId ? { ...m, status: "error" } : m,
-            ),
-          );
-          setErrorMessage(getFriendlyErrorMessage(t, error));
-        },
-        onSettled: () => {
-          if (sessionIdRef.current === activeSession) {
-            isSubmittingRef.current = false;
-          }
-        },
-      },
-    );
+      setMessages((prev) =>
+        prev.map((m) => (m.id === messageId ? { ...m, status: "error" } : m)),
+      );
+      setFailedMessage({ id: messageId, text });
+      setErrorMessage(getFriendlyErrorMessage(t, error));
+    } finally {
+      if (sessionIdRef.current === activeSession) {
+        isSubmittingRef.current = false;
+        setIsPending(false);
+        if (abortControllerRef.current === controller) {
+          abortControllerRef.current = null;
+        }
+      }
+    }
   };
 
   const handleSendMessage = (rawText) => {
-    const trimmed = rawText.trim();
+    const trimmed = typeof rawText === "string" ? rawText.trim() : "";
     if (!trimmed || isPending || isSubmittingRef.current) return false;
 
     messageSeqRef.current += 1;
@@ -169,36 +212,20 @@ function ChatWindow() {
 
     setErrorMessage(null);
     setFailedMessage(null);
-    setMessages((prev) => [
-      ...prev,
-      {
-        id: messageId,
-        role: "user",
-        content: trimmed,
-        status: "sent",
-      },
-    ]);
+    setActiveSuggestions(null);
+    setMessages((prev) => [...prev, { id: messageId, role: "user", content: trimmed, status: "sent" }]);
 
-    sendRequest({
-      text: trimmed,
-      messageId,
-      activeConversationId: conversationId,
-    });
-
+    void sendRequest({ text: trimmed, messageId, activeConversationId: conversationId });
     return true;
   };
 
   const handleRetry = () => {
     if (!failedMessage || isPending || isSubmittingRef.current) return;
-
     setErrorMessage(null);
     setMessages((prev) =>
-      prev.map((m) =>
-        m.id === failedMessage.id ? { ...m, status: "sent" } : m,
-      ),
+      prev.map((m) => (m.id === failedMessage.id ? { ...m, status: "sent" } : m)),
     );
-
-    sendRequest({
+    void sendRequest({
       text: failedMessage.text,
       messageId: failedMessage.id,
       activeConversationId: conversationId,
@@ -206,7 +233,13 @@ function ChatWindow() {
   };
 
   const handleNewChat = () => {
-    if (isPending || isSubmittingRef.current) return;
+    if (isPending || isSubmittingRef.current) {
+      // allow reset by aborting an in-flight request
+      abortControllerRef.current?.abort();
+      abortControllerRef.current = null;
+      isSubmittingRef.current = false;
+      setIsPending(false);
+    }
 
     sessionIdRef.current += 1;
     isSubmittingRef.current = false;
@@ -214,11 +247,11 @@ function ChatWindow() {
     setMessages([]);
     setFailedMessage(null);
     setErrorMessage(null);
+    setActiveSuggestions(null);
     setInputResetKey((prev) => prev + 1);
-    resetMutation();
   };
 
-  const canReset = messages.length > 0 || Boolean(errorMessage);
+  const canReset = messages.length > 0 || Boolean(errorMessage) || isPending;
 
   return (
     <main className="flex min-h-dvh w-full justify-center bg-app [background-image:var(--gradient-glow)] sm:px-4 sm:py-6">
@@ -226,11 +259,7 @@ function ChatWindow() {
         aria-label={t("chat.sectionLabel")}
         className="chat-app-shell flex h-dvh w-full max-w-chat flex-col overflow-hidden sm:h-[calc(100dvh-3rem)] sm:rounded-panel"
       >
-        <ChatHeader
-          onNewChat={handleNewChat}
-          canReset={canReset}
-          isPending={isPending}
-        />
+        <ChatHeader onNewChat={handleNewChat} canReset={canReset} isPending={isPending} />
 
         <MessageList
           messages={messages}
@@ -238,13 +267,12 @@ function ChatWindow() {
           errorMessage={errorMessage}
           onRetry={failedMessage ? handleRetry : null}
           onSendSuggestion={handleSendMessage}
+          suggestions={suggestionsForDisplay}
+          suggestionsLoading={showWelcome && isWelcomeLoading}
+          suggestionsError={showWelcome && isWelcomeError}
         />
 
-        <ChatInput
-          key={inputResetKey}
-          onSend={handleSendMessage}
-          isSending={isPending}
-        />
+        <ChatInput key={inputResetKey} onSend={handleSendMessage} isSending={isPending} />
       </section>
     </main>
   );

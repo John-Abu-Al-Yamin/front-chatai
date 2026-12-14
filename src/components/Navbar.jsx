@@ -37,7 +37,7 @@ function Navbar() {
         aria-label={t("nav.main")}
       >
         <a href={storyHref}>{t("nav.story")}</a>
-        <a href={tableHref}>{t("nav.table")}</a>
+        <Link to="/Chat">{t("nav.Ask Ai")}</Link>
         <Link to="/Menu">{t("nav.menu")}</Link>
       </nav>
 
