@@ -1,5 +1,6 @@
-import { useLayoutEffect, useRef, useState } from "react";
-import { LuSend } from "react-icons/lu";
+import {useLayoutEffect, useRef, useState} from "react";
+import {useTranslation} from "react-i18next";
+import {LuSend} from "react-icons/lu";
 
 const MAX_TEXTAREA_HEIGHT_PX = 144;
 const MAX_MESSAGE_LENGTH = 2000;
@@ -7,7 +8,8 @@ const MAX_MESSAGE_LENGTH = 2000;
 /**
  * Floating glass input bar with multiline textarea and primary gradient send button.
  */
-function ChatInput({ onSend, isSending = false }) {
+function ChatInput({onSend, isSending = false}) {
+  const {t} = useTranslation();
   const [text, setText] = useState("");
   const textareaRef = useRef(null);
 
@@ -61,7 +63,11 @@ function ChatInput({ onSend, isSending = false }) {
   };
 
   const handleKeyDown = (event) => {
-    if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) {
+    if (
+      event.key === "Enter" &&
+      !event.shiftKey &&
+      !event.nativeEvent.isComposing
+    ) {
       event.preventDefault();
       submitMessage();
     }
@@ -81,22 +87,18 @@ function ChatInput({ onSend, isSending = false }) {
           maxLength={MAX_MESSAGE_LENGTH}
           onChange={handleChange}
           onKeyDown={handleKeyDown}
-          aria-label="Ask a question about the menu"
-          placeholder="Ask about dishes, ingredients, prices..."
+          aria-label={t("chat.input.label")}
+          placeholder={t("chat.input.placeholder")}
           className="chat-input-textarea min-h-12 max-h-36 min-w-0 flex-1 resize-none rounded-control px-3.5 py-3 text-body leading-copy text-text-body placeholder:text-text-subtle"
         />
 
         <button
           type="submit"
           disabled={!canSend}
-          aria-label="Send message"
+          aria-label={t("chat.input.send")}
           className="chat-input-send bg-gradient-primary text-text-on-primary inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-button px-4 font-semibold sm:px-5 cursor-pointer disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none"
         >
-          <LuSend
-
-            className="h-5 w-5 rtl:rotate-180"
-            aria-hidden="true"
-          />
+          <LuSend className="h-5 w-5 rtl:rotate-[-90deg]" aria-hidden="true" />
         </button>
       </form>
     </div>

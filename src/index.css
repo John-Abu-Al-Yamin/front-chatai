@@ -18,6 +18,12 @@
   --color-primary-tint: #e7f2f7; /* Light Mediterranean wash */
   --color-ink: #17384c; /* Deep navy ink */
 
+  /* Athena taverna accents */
+  --color-athena-gold: #b38a55;
+  --color-athena-gold-soft: #d0ae7c;
+  --color-athena-cream: #f8f7f3;
+  --color-athena-cream-dark: #f2eee6;
+
   /* Backgrounds & surfaces */
   --color-app: #f4f8fa; /* Cool blue app background */
   --color-surface: #ffffff; /* Card surface */
@@ -638,42 +644,71 @@ summary,
 }
 .assistant-markdown tr:last-child td { border-bottom: 0; }
 
+.assistant-dish-cards { display: flex; flex-direction: column; gap: 0.9rem; width: 100%; }
+.assistant-dish-gallery { width: 100%; }
+.assistant-dish-gallery-header { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.55rem; }
+.assistant-dish-gallery-title { margin: 0; font-size: 0.8125rem; font-weight: 700; color: var(--color-primary); }
+.assistant-dish-gallery-controls { display: inline-flex; align-items: center; gap: 0.35rem; margin-left: auto; }
+.assistant-dish-gallery-count { min-width: 1rem; text-align: center; font-size: 0.6875rem; font-weight: 600; color: var(--color-text-muted); }
+.assistant-gallery-nav {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 1.75rem; height: 1.75rem; border-radius: 999px;
+  border: 1px solid rgba(47, 118, 153, 0.18); background: var(--color-surface);
+  color: var(--color-primary); cursor: pointer; transition: all var(--transition-base);
+}
+.assistant-gallery-nav:hover, .assistant-gallery-nav:focus-visible { background: var(--color-surface-hover); border-color: rgba(39,104,139,0.35); }
+
 .assistant-image-gallery {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  gap: 0.75rem;
   align-items: stretch;
-  gap: 0.85rem;
-  max-width: 44rem;
+  width: 100%;
 }
+.assistant-image-gallery-carousel {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(72%, 14rem);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 0.25rem;
+  -webkit-overflow-scrolling: touch;
+}
+.assistant-image-gallery-carousel::-webkit-scrollbar { height: 6px; }
+.assistant-image-gallery-carousel::-webkit-scrollbar-thumb { background: rgba(47,118,153,0.28); border-radius: 999px; }
+.assistant-image-slide { min-width: 0; scroll-snap-align: start; }
 .assistant-image-gallery-single { grid-template-columns: minmax(0, 1fr); max-width: 34rem; }
 .assistant-image-button {
   position: relative;
   display: block;
+  width: 100%;
   min-width: 0;
-  aspect-ratio: 4 / 3;
   overflow: hidden;
-  border-radius: 0.95rem;
-  background: rgba(233, 242, 246, 0.8);
-  box-shadow: 0 4px 14px rgba(23, 56, 76, 0.09);
+  border: 1px solid rgba(47, 118, 153, 0.18);
+  border-radius: calc(var(--radius-control) + 4px);
+  background: var(--color-surface);
+  aspect-ratio: 4 / 3;
   cursor: zoom-in;
-  transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
 }
 .assistant-image-gallery-single .assistant-image-button { aspect-ratio: 16 / 10; }
 .assistant-image-button:hover,
 .assistant-image-button:focus-visible {
-  transform: translateY(-2px);
-  box-shadow: 0 9px 22px rgba(23, 56, 76, 0.16);
+  border-color: rgba(39, 104, 139, 0.35);
+  box-shadow: 0 10px 24px rgba(34, 76, 101, 0.12);
 }
 .message-image { display: block; width: 100%; height: 100%; object-fit: contain; }
 .assistant-image-hint {
   position: absolute;
-  inset-inline: 0;
-  inset-block-end: 0;
-  padding: 1.25rem 0.7rem 0.6rem;
-  background: linear-gradient(transparent, rgba(23, 56, 76, 0.62));
+  right: 0.65rem;
+  bottom: 0.65rem;
+  border-radius: var(--radius-pill);
+  background: rgba(15, 47, 68, 0.72);
   color: #fff;
-  font-size: 0.75rem;
-  text-align: start;
+  padding: 0.28rem 0.6rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
   opacity: 0;
   transition: opacity var(--transition-base);
 }
@@ -739,6 +774,14 @@ summary,
 }
 
 /* One continuous floating surface for the complete chat experience. */
+
+.assistant-image-nav { position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 0.5rem; pointer-events: none; z-index: 1; }
+.assistant-image-nav-btn {
+  pointer-events: auto; display: inline-flex; align-items: center; justify-content: center;
+  width: 2.25rem; height: 2.25rem; border-radius: 999px; border: 1px solid var(--color-border);
+  background: rgba(255,255,255,0.94); color: var(--color-primary); cursor: pointer;
+}
+.assistant-image-nav-btn:hover, .assistant-image-nav-btn:focus-visible { background: var(--color-surface-hover); }
 .chat-app-shell {
   min-width: 0;
   min-height: 0;

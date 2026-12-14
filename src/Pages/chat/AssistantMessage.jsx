@@ -1,93 +1,41 @@
-import { useEffect, useRef, useState } from "react";
-import { LuSparkles, LuX } from "react-icons/lu";
+import { useMemo } from "react";
+import { useTranslation } from "react-i18next";
+import { LuSparkles } from "react-icons/lu";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import MessageBubble from "./MessageBubble";
+import DishImageGallery from "./DishImageGallery";
 
-function AssistantImage({ src, alt, onPreview }) {
-  const [hasError, setHasError] = useState(false);
+function groupDishImages(images = []) {
+  const groups = [];
+  const byKey = new Map();
 
-  if (hasError) {
-    return (
-      <div className="flex min-h-24 items-center justify-center rounded-control border border-border bg-surface-tint px-3 py-4 text-center text-xs-plus text-text-muted">
-        {alt ? `Image of ${alt} is unavailable.` : "Image unavailable."}
-      </div>
-    );
-  }
+  images.forEach((image) => {
+    if (!image || typeof image.url !== "string" || !image.url.trim()) return;
+    const key = image.dishId || image.alt || image.url;
+    let group = byKey.get(key);
+    if (!group) {
+      group = { key, name: image.alt || "", images: [], seen: new Set() };
+      byKey.set(key, group);
+      groups.push(group);
+    }
+    if (group.seen.has(image.url)) return;
+    group.seen.add(image.url);
+    group.images.push({ url: image.url, alt: image.alt || group.name });
+  });
 
-  return (
-    <button
-      type="button"
-      className="assistant-image-button group"
-      onClick={onPreview}
-      aria-label={`View ${alt || "menu item"} image larger`}
-    >
-      <img
-        src={src}
-        alt={alt || "Menu item"}
-        loading="lazy"
-        decoding="async"
-        onError={() => setHasError(true)}
-        className="message-image block h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.025]"
-      />
-      <span className="assistant-image-hint" aria-hidden="true">View image</span>
-    </button>
-  );
+  return groups;
 }
 
-function AssistantImagePreview({ image, onClose }) {
-  const dialogRef = useRef(null);
-
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (image && dialog && !dialog.open) dialog.showModal();
-    if (!image && dialog?.open) dialog.close();
-  }, [image]);
-
-  return (
-    <dialog
-      ref={dialogRef}
-      className="assistant-image-dialog"
-      aria-label="Expanded menu image"
-      onClose={onClose}
-      onClick={(event) => {
-        if (event.target === event.currentTarget) event.currentTarget.close();
-      }}
-    >
-      {image ? (
-        <figure className="assistant-image-preview">
-          <button
-            type="button"
-            className="assistant-image-close"
-            onClick={() => dialogRef.current?.close()}
-            aria-label="Close image preview"
-            autoFocus
-          >
-            <LuX aria-hidden="true" />
-          </button>
-          <img src={image.src} alt={image.alt || "Menu item"} />
-          {image.alt ? <figcaption>{image.alt}</figcaption> : null}
-        </figure>
-      ) : null}
-    </dialog>
-  );
-}
-
-/**
- * Displays an AI assistant reply bubble with backend-supplied language metadata
- * and any food images returned for the same message.
- */
 function AssistantMessage({ content, language, images }) {
+  const { t } = useTranslation();
   const direction =
     language?.toLowerCase().startsWith("ar") ? "rtl" : language ? "ltr" : "auto";
-  const [previewImage, setPreviewImage] = useState(null);
 
-  const safeImages = Array.isArray(images)
-    ? images.filter(
-        (image) =>
-          image && typeof image.url === "string" && image.url.trim() !== "",
-      )
-    : [];
+  const dishGroups = useMemo(
+    () => groupDishImages(Array.isArray(images) ? images : []),
+    [images],
+  );
 
   return (
     <div className="flex items-start gap-2.5 self-start w-full">
@@ -122,7 +70,7 @@ function AssistantMessage({ content, language, images }) {
                 </a>
               ),
               table: ({ node, children, ...props }) => (
-                <div className="assistant-table-wrap" role="region" aria-label="Response table" tabIndex={0}>
+                <div className="assistant-table-wrap" role="region" aria-label={t("chat.image.responseTable")} tabIndex={0}>
                   <table {...props}>{children}</table>
                 </div>
               ),
@@ -131,25 +79,18 @@ function AssistantMessage({ content, language, images }) {
             {typeof content === "string" ? content : ""}
           </ReactMarkdown>
         </div>
-        {safeImages.length > 0 ? (
-          <div
-            className={`assistant-image-gallery mt-4${safeImages.length === 1 ? " assistant-image-gallery-single" : ""}`}
-          >
-            {safeImages.map((image, index) => (
-              <AssistantImage
-                key={`${image.url}-${index}`}
-                src={image.url}
-                alt={image.alt}
-                onPreview={() => setPreviewImage({ src: image.url, alt: image.alt })}
+        {dishGroups.length > 0 ? (
+          <div className="assistant-dish-cards mt-4">
+            {dishGroups.map((group) => (
+              <DishImageGallery
+                key={group.key}
+                dishName={group.name}
+                images={group.images}
               />
             ))}
           </div>
         ) : null}
       </MessageBubble>
-      <AssistantImagePreview
-        image={previewImage}
-        onClose={() => setPreviewImage(null)}
-      />
     </div>
   );
 }

@@ -1,9 +1,12 @@
+import { useTranslation } from "react-i18next";
 import { LuSparkles } from "react-icons/lu";
 
 /**
  * Subtle loading indicator shown while waiting for the assistant reply.
  */
 function TypingIndicator() {
+  const { t } = useTranslation();
+
   return (
     <div
       role="status"
@@ -17,7 +20,7 @@ function TypingIndicator() {
         <LuSparkles className="h-4 w-4" />
       </span>
       <div className="message-typing inline-flex items-center gap-1.5 rounded-bubble px-bubble-x py-bubble-y text-text-muted">
-        <span className="sr-only">Menu assistant is typing</span>
+        <span className="sr-only">{t("chat.typing")}</span>
         <span
           aria-hidden="true"
           className="h-2 w-2 rounded-pill bg-primary-soft/65 motion-safe:animate-pulse"

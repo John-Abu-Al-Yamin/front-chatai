@@ -1,0 +1,168 @@
+{
+  "meta": {
+    "title": "Athena Greek Taverna | Discover the Taste of Greece",
+    "description": "Discover the Taste of Greece at Athena Greek Taverna. Explore the menu or ask our AI assistant to find your next favorite dish."
+  },
+  "common": {
+    "language": "Language",
+    "selectLanguage": "Select language",
+    "menu": "Menu"
+  },
+  "nav": {
+    "homeLabel": "Athena Greek Taverna home",
+    "logoAlt": "Athena Greek Taverna logo",
+    "main": "Main navigation",
+    "story": "Our story",
+    "table": "The table",
+    "menu": "Menu",
+    "tagline": "A little taste of Greece"
+  },
+  "home": {
+    "hero": {
+      "title": {
+        "line1": "The Greek",
+        "line2": "way of",
+        "accent": "gathering."
+      },
+      "description": "Sun-warmed flavors, generous plates, and the kind of welcome that makes every meal feel like coming home.",
+      "askAi": "Ask AI About the Menu",
+      "exploreMenu": "Explore the Menu",
+      "inspiredBy": "Inspired by the Aegean",
+      "servedWith": "Served with filoxenia",
+      "imageAlt": "A Greek taverna table set with grilled octopus, olives, lemon, and herbs",
+      "madeToBeShared": "MADE TO BE SHARED",
+      "greekHospitality": "Αθηναϊκή φιλοξενία",
+      "est": "EST.",
+      "year": "1987",
+      "goodFood": "GOOD FOOD · GOOD COMPANY"
+    },
+    "story": {
+      "title": "More than a meal.",
+      "accent": "A place to belong.",
+      "description": "At Athena, the table is where everything begins. We bring together the bright, honest ingredients of Greece and the easy joy of sharing them—one long lunch, one clink of glasses, one more plate for the middle.",
+      "welcomeGreek": "Καλώς ήρθατε",
+      "welcome": "Welcome"
+    },
+    "footer": {
+      "welcome": "Welcome to Athena",
+      "madeWithHeart": "MADE WITH HEART, SERVED WITH FILOXENIA"
+    }
+  },
+  "chat": {
+    "sectionLabel": "Restaurant AI Menu Assistant",
+    "assistantName": "Athena Assistant",
+    "assistantSubtitle": "Ask about dishes, ingredients & prices",
+    "newChat": "New chat",
+    "welcomeTitle": "What would you like to discover?",
+    "welcomeDescription": "Explore our menu, discover delicious dishes, check ingredients, prices, and dietary options. I'm here to help!",
+    "suggestedQuestions": "Suggested questions",
+    "suggestions": {
+      "showPizza": "Show me the pizza menu",
+      "vegetarian": "What are the vegetarian options?",
+      "spicy": "Which dishes are spicy?",
+      "popular": "Show me the most popular dishes"
+    },
+    "input": {
+      "label": "Ask a question about the menu",
+      "placeholder": "Ask about dishes, ingredients, prices...",
+      "send": "Send message"
+    },
+    "typing": "Menu assistant is typing",
+    "messagesLabel": "Conversation messages",
+    "retry": "Retry",
+    "notDelivered": "Message not delivered",
+    "errors": {
+      "generic": "Something went wrong while getting a reply. Please try again.",
+      "network": "Unable to reach the assistant right now. Please check your connection and try again.",
+      "invalid": "Your message could not be processed. Please rephrase and try again.",
+      "notFound": "This conversation could not be found. You can retry or start a new chat.",
+      "server": "The assistant is temporarily unavailable. Please try again in a moment."
+    },
+    "image": {
+      "view": "View image",
+      "viewLarger": "View {{name}} image larger",
+      "menuItem": "menu item",
+      "expanded": "Expanded menu image",
+      "closePreview": "Close image preview",
+      "unavailable": "Image unavailable.",
+      "unavailableNamed": "Image of {{name}} is unavailable.",
+      "responseTable": "Response table"
+    }
+  },
+  "menu": {
+    "eyebrow": "Athena Greek Taverna",
+    "title": "Our Menu",
+    "subtitle": "Sun-warmed flavors, generous plates, and a little taste of Greece—made to be shared.",
+    "loading": "Preparing the menu…",
+    "error": "We couldn't load the menu right now. Please try again in a moment.",
+    "retry": "Try again",
+    "empty": "The menu is being prepared. Please check back soon.",
+    "all": "All",
+    "categories": {
+      "starters": "Starters",
+      "salads": "Salads",
+      "chicken": "Chicken",
+      "meat": "Meat",
+      "seafood": "Seafood",
+      "pasta": "Pasta",
+      "desserts": "Desserts",
+      "drinks": "Drinks"
+    },
+    "sizes": {
+      "small": "Small",
+      "large": "Large"
+    },
+    "available": "Available",
+    "unavailable": "Currently unavailable",
+    "items": {
+      "chicken-a-la-cream": {
+        "name": "Chicken À La Cream",
+        "description": "Juicy chicken and mushrooms in a creamy white sauce with white wine and brandy."
+      },
+      "souvlaki-chicken": {
+        "name": "Souvlaki Chicken",
+        "description": "Grilled chicken skewers with green peppers, colorful bell peppers and onions."
+      },
+      "chicken-pane": {
+        "name": "Chicken Pane",
+        "description": "Breaded and fried chicken, crispy outside and tender inside."
+      },
+      "moussaka": {
+        "name": "Moussaka",
+        "description": "Layers of eggplant, potatoes and ground beef topped with creamy bechamel sauce."
+      },
+      "pastitsio": {
+        "name": "Pastitsio",
+        "description": "Penne pasta with seasoned ground beef, bechamel sauce and melted mozzarella, baked until golden."
+      },
+      "stifado": {
+        "name": "Stifado",
+        "description": "Slow-cooked beef cubes with baby onions in a rich wine sauce."
+      },
+      "lamb-chops": {
+        "name": "Lamb Chops",
+        "description": "Grilled lamb chops seasoned to perfection, tender and juicy."
+      },
+      "bifteki": {
+        "name": "Bifteki",
+        "description": "Grilled minced beef patties stuffed with mozzarella, green peppers and olives."
+      },
+      "lemon-glazed-salmon": {
+        "name": "Lemon-Glazed Salmon",
+        "description": "Grilled Atlantic salmon fillet finished with a fresh lemon butter sauce."
+      },
+      "seafood-ragout": {
+        "name": "Seafood Ragout",
+        "description": "Shrimp, calamari and fish fillet in rich tomato sauce, topped with melted mozzarella and baked."
+      },
+      "calamari": {
+        "name": "Calamari",
+        "description": "Golden crispy fried calamari served with a tangy dipping sauce."
+      },
+      "king-prawns-saganaki": {
+        "name": "King Prawns Saganaki",
+        "description": "King prawns simmered in red sauce with feta cheese and ouzo, topped with mozzarella and baked."
+      }
+    }
+  }
+}

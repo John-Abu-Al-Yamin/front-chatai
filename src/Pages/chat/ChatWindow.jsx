@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useChat } from "../../hooks/useChat";
 import ChatHeader from "./ChatHeader";
 import ChatInput from "./ChatInput";
@@ -20,42 +21,37 @@ function extractSafeValidationMessage(data) {
   return trimmed;
 }
 
-function getFriendlyErrorMessage(error, serverMessage = null) {
+function getFriendlyErrorMessage(t, error, serverMessage = null) {
   if (!error) {
-    return (
-      serverMessage ||
-      "Something went wrong while getting a reply. Please try again."
-    );
+    return serverMessage || t("chat.errors.generic");
   }
 
   if (!error.response) {
-    return "Unable to reach the assistant right now. Please check your connection and try again.";
+    return t("chat.errors.network");
   }
 
   const { status, data } = error.response;
 
   if (status === 400) {
-    return (
-      extractSafeValidationMessage(data) ||
-      "Your message could not be processed. Please rephrase and try again."
-    );
+    return extractSafeValidationMessage(data) || t("chat.errors.invalid");
   }
 
   if (status === 404) {
-    return "This conversation could not be found. You can retry or start a new chat.";
+    return t("chat.errors.notFound");
   }
 
   if (status >= 500) {
-    return "The assistant is temporarily unavailable. Please try again in a moment.";
+    return t("chat.errors.server");
   }
 
-  return "Something went wrong while getting a reply. Please try again.";
+  return t("chat.errors.generic");
 }
 
 /**
  * Main restaurant AI chat container managing active conversationId and session messages.
  */
 function ChatWindow() {
+  const { t } = useTranslation();
   const { mutate: sendChatMessage, isPending, reset: resetMutation } = useChat();
 
   const [conversationId, setConversationId] = useState(null);
@@ -118,7 +114,7 @@ function ChatWindow() {
                 m.id === messageId ? { ...m, status: "error" } : m,
               ),
             );
-            setErrorMessage(getFriendlyErrorMessage(null, safeMsg));
+            setErrorMessage(getFriendlyErrorMessage(t, null, safeMsg));
             return;
           }
 
@@ -153,7 +149,7 @@ function ChatWindow() {
               m.id === messageId ? { ...m, status: "error" } : m,
             ),
           );
-          setErrorMessage(getFriendlyErrorMessage(error));
+          setErrorMessage(getFriendlyErrorMessage(t, error));
         },
         onSettled: () => {
           if (sessionIdRef.current === activeSession) {
@@ -227,7 +223,7 @@ function ChatWindow() {
   return (
     <main className="flex min-h-dvh w-full justify-center bg-app [background-image:var(--gradient-glow)] sm:px-4 sm:py-6">
       <section
-        aria-label="Restaurant AI Menu Assistant"
+        aria-label={t("chat.sectionLabel")}
         className="chat-app-shell flex h-dvh w-full max-w-chat flex-col overflow-hidden sm:h-[calc(100dvh-3rem)] sm:rounded-panel"
       >
         <ChatHeader

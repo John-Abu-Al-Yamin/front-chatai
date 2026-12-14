@@ -1,77 +1,148 @@
 import { Link } from "react-router";
-import { LuArrowDown, LuArrowUpRight, LuSparkles, LuUtensilsCrossed } from "react-icons/lu";
+import { useTranslation } from "react-i18next";
+import { LuArrowRight, LuBot, LuMapPin } from "react-icons/lu";
 import tableImage from "../../assets/athena-table.png";
-import "./Home.css";
+import Navbar from "../../components/Navbar";
+import Footer from "../../components/Footer";
 
-const experiences = [
-  {
-    title: "Chat with AI",
-    description: "Ask about our dishes, ingredients, prices, and the little details that make them special.",
-    href: "/Chat",
-    action: "Meet your guide",
-    icon: LuSparkles,
-    className: "home-experience-chat",
-  },
-  {
-    title: "Explore Menu",
-    description: "Take a closer look at the flavors, traditions, and favorites on our table.",
-    href: "/Menu",
-    action: "See what’s cooking",
-    icon: LuUtensilsCrossed,
-    className: "home-experience-menu",
-  },
-];
+const Home = () => {
+  const { t } = useTranslation();
 
-function Home() {
   return (
-    <main className="athena-home">
-      <header className="home-header">
-        <Link className="home-wordmark" to="/" aria-label="Athena Greek Taverna home">
-          <span className="home-wordmark-mark" aria-hidden="true">A</span>
-          <span>ATHENA <span className="home-wordmark-light">GREEK TAVERNA</span></span>
-        </Link>
-        <span className="home-header-note"><span className="home-open-dot" /> A little taste of Greece</span>
-      </header>
+    <div className="bg-athena-cream">
+      <main className="mx-auto min-h-dvh w-full max-w-7xl overflow-x-clip px-4 text-text-body sm:px-6 lg:px-8">
+        <Navbar />
 
-      <section className="home-hero" aria-labelledby="home-title">
-        <div className="home-copy">
-          <p className="home-eyebrow"><span /> A table set for you</p>
-          <h1 id="home-title">Discover the<br /><em>Taste of Greece</em></h1>
-          <p className="home-intro">A little sunshine, a lot of soul. Explore our menu and let our AI assistant help you discover your next favorite dish.</p>
-          <a className="home-scroll-link" href="#the-experience"><span className="home-scroll-icon"><LuArrowDown aria-hidden="true" /></span> FIND YOUR FAVORITE</a>
-        </div>
+        {/* Hero */}
+        <section
+          className="grid grid-cols-1 items-center gap-10 py-12 sm:py-16 md:min-h-155 md:grid-cols-2 md:gap-12 md:py-20 lg:gap-24 lg:py-28"
+          aria-labelledby="home-title"
+        >
+          <div className="min-w-0 max-md:max-w-xl">
+            <h1
+              id="home-title"
+              className="font-heading text-5xl font-semibold leading-none tracking-tighter sm:text-6xl md:text-5xl lg:text-6xl xl:text-7xl"
+            >
+              {t("home.hero.title.line1")}
+              <br />
+              {t("home.hero.title.line2")}{" "}
+              <em className="font-medium text-athena-gold">
+                {t("home.hero.title.accent")}
+              </em>
+            </h1>
+            <p className="mb-8 mt-5 max-w-md text-sm/6 text-text-muted sm:mt-7 sm:text-base/7">
+              {t("home.hero.description")}
+            </p>
+            
+            <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-4">
+              <Link
+                className="group inline-flex min-h-12 items-center justify-center gap-3 !text-athena-gold-soft rounded-button bg-gradient-primary px-6 text-2xs font-semibold tracking-widest no-underline shadow-floating transition-all hover:-translate-y-0.5 hover:shadow-floating-hover"
+                to="/Chat"
+              >
+                <LuBot
+                  className="size-4 text-athena-gold-soft"
+                  aria-hidden="true"
+                />
+                {t("home.hero.askAi")}
+              </Link>
+              <Link
+                className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-button border border-border-strong bg-surface px-6 text-2xs font-semibold tracking-widest text-text-heading no-underline transition-all hover:-translate-y-0.5 hover:border-athena-gold hover:bg-surface-hover hover:shadow-card"
+                to="/Menu"
+              >
+                {t("home.hero.exploreMenu")}
+                <LuArrowRight
+                  className="size-4 text-athena-gold transition-transform motion-safe:group-hover:translate-x-0.5 rtl:rotate-180"
+                  aria-hidden="true"
+                />
+              </Link>
+            </div>
 
-        <div className="home-photo-wrap">
-          <img className="home-photo" src={tableImage} alt="A Greek taverna table with grilled octopus, olives, lemon, and fresh herbs" />
-          <div className="home-photo-caption"><span>MADE TO BE SHARED</span><span>Αθηναϊκή φιλοξενία</span></div>
-          <div className="home-photo-stamp" aria-hidden="true"><span>ΑΘΗΝΑ</span><span>EST.</span><strong>1987</strong></div>
-        </div>
-        <span className="home-side-note" aria-hidden="true">GOOD FOOD · GOOD COMPANY</span>
-      </section>
 
-      <section className="home-experiences" id="the-experience" aria-label="Choose your experience">
-        <div className="home-section-heading">
-          <p className="home-eyebrow">YOUR EVENING, YOUR WAY</p>
-          <p>Where would you like to begin?</p>
-        </div>
-        <div className="home-experience-grid">
-          {experiences.map(({ title, description, href, action, icon: Icon, className }) => (
-            <Link className={`home-experience ${className}`} key={title} to={href}>
-              <span className="home-experience-icon"><Icon aria-hidden="true" /></span>
-              <span className="home-experience-content">
-                <span className="home-experience-title">{title}</span>
-                <span className="home-experience-description">{description}</span>
-                <span className="home-experience-action">{action}<LuArrowUpRight aria-hidden="true" /></span>
+
+
+
+
+
+            <div className="mt-8 flex items-center gap-2.5 text-xs/5 tracking-wide text-text-muted md:mt-12">
+              <LuMapPin
+                className="size-4 shrink-0 text-athena-gold"
+                aria-hidden="true"
+              />
+              <span>
+                {t("home.hero.inspiredBy")}
+                <br />
+                <strong className="font-medium text-text-heading">
+                  {t("home.hero.servedWith")}
+                </strong>
               </span>
-              <span className="home-experience-arrow" aria-hidden="true"><LuArrowUpRight /></span>
-            </Link>
-          ))}
-        </div>
-      </section>
+            </div>
+          </div>
 
-      <footer className="home-footer"><span>Καλώς ήρθατε · Welcome to Athena</span><span>MADE WITH HEART, SERVED WITH FILOXENIA</span></footer>
-    </main>
+          <div className="relative min-w-0 pb-3 pr-3 sm:pb-5 sm:pr-5 max-md:mx-auto max-md:w-full max-md:max-w-160 rtl:pr-0 rtl:pl-3 sm:rtl:pl-5">
+            <div className="relative aspect-square overflow-hidden rounded-b-xs rounded-t-[48%/35%] bg-surface-tint shadow-card before:pointer-events-none before:absolute before:inset-3 before:z-1 before:rounded-[inherit] before:border before:border-white/50 after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:top-9/20 after:bg-linear-to-b after:from-transparent after:to-ink/70 sm:aspect-4/3 md:aspect-5/4">
+              <img
+                className="block size-full object-cover"
+                src={tableImage}
+                alt={t("home.hero.imageAlt")}
+              />
+            </div>
+            <div className="absolute inset-x-5 bottom-8 z-2 flex justify-between gap-3 text-2xs tracking-widest text-white sm:inset-x-8 sm:bottom-11">
+              <span>{t("home.hero.madeToBeShared")}</span>
+              <span className="font-arabic tracking-normal">
+                {t("home.hero.greekHospitality")}
+              </span>
+            </div>
+            <div className="absolute -start-4 bottom-10 z-3 flex size-18 -rotate-11 flex-col items-center justify-center gap-0.5 rounded-full border border-athena-gold bg-app text-primary sm:-start-6 sm:bottom-16 sm:size-22 lg:-start-8">
+              <span className="font-arabic text-2xs tracking-widest sm:text-xs">
+                ΑΘΗΝΑ
+              </span>
+              <small className="text-2xs tracking-widest text-athena-gold">
+                {t("home.hero.est")}
+              </small>
+              <b className="font-heading text-xs font-medium sm:text-sm">
+                {t("home.hero.year")}
+              </b>
+            </div>
+            <p className="absolute end-0 top-1/6 m-0 hidden text-2xs tracking-widest text-text-muted [writing-mode:vertical-rl] sm:block">
+              {t("home.hero.goodFood")}
+            </p>
+          </div>
+        </section>
+
+        {/* Story */}
+        <section
+          className="relative mx-auto max-w-3xl px-2 text-center sm:px-6 before:absolute before:start-0 before:top-1/2 before:hidden before:h-px before:w-20 before:bg-border-strong md:before:block lg:before:w-28 after:absolute after:end-0 after:top-1/2 after:hidden after:h-px after:w-20 after:bg-border-strong md:after:block lg:after:w-28"
+          id="story"
+          aria-labelledby="story-title"
+        >
+          <div className="mb-4 text-2xl text-athena-gold" aria-hidden="true">
+            ✳
+          </div>
+
+          <h2
+            id="story-title"
+            className="font-heading text-4xl font-semibold leading-tight tracking-tight sm:text-5xl"
+          >
+            {t("home.story.title")}
+            <br />
+            <em className="font-medium text-athena-gold">
+              {t("home.story.accent")}
+            </em>
+          </h2>
+          <p className="mx-auto mb-4 mt-5 max-w-xl text-sm/6 text-text-muted sm:text-base/7">
+            {t("home.story.description")}
+          </p>
+          <span className="font-heading text-sm italic text-text-heading">
+            {t("home.story.welcomeGreek")}{" "}
+            <i className="not-italic text-athena-gold">·</i>{" "}
+            {t("home.story.welcome")}
+          </span>
+        </section>
+
+        <Footer />
+      </main>
+    </div>
   );
-}
+};
 
 export default Home;

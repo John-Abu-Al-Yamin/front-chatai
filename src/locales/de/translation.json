@@ -1,0 +1,168 @@
+{
+  "meta": {
+    "title": "Athena Greek Taverna | Entdecke den Geschmack Griechenlands",
+    "description": "Entdecke den Geschmack Griechenlands in der Athena Greek Taverna. Erkunde die Speisekarte oder frage unseren KI-Assistenten nach deinem nächsten Lieblingsgericht."
+  },
+  "common": {
+    "language": "Sprache",
+    "selectLanguage": "Sprache wählen",
+    "menu": "Speisekarte"
+  },
+  "nav": {
+    "homeLabel": "Startseite der Athena Greek Taverna",
+    "logoAlt": "Logo der Athena Greek Taverna",
+    "main": "Hauptnavigation",
+    "story": "Unsere Geschichte",
+    "table": "Die Tafel",
+    "menu": "Speisekarte",
+    "tagline": "Ein Hauch von Griechenland"
+  },
+  "home": {
+    "hero": {
+      "title": {
+        "line1": "Die griechische",
+        "line2": "Kunst des",
+        "accent": "Genießens."
+      },
+      "description": "Sonnenverwöhnte Aromen, großzügige Teller und eine Gastfreundschaft, bei der sich jede Mahlzeit wie ein Nachhausekommen anfühlt.",
+      "askAi": "KI nach der Speisekarte fragen",
+      "exploreMenu": "Speisekarte entdecken",
+      "inspiredBy": "Inspiriert von der Ägäis",
+      "servedWith": "Serviert mit Filoxenia",
+      "imageAlt": "Ein gedeckter griechischer Tisch mit gegrilltem Oktopus, Oliven, Zitrone und Kräutern",
+      "madeToBeShared": "ZUM TEILEN GEDACHT",
+      "greekHospitality": "Αθηναϊκή φιλοξενία",
+      "est": "SEIT",
+      "year": "1987",
+      "goodFood": "GUTES ESSEN · GUTE GESELLSCHAFT"
+    },
+    "story": {
+      "title": "Mehr als eine Mahlzeit.",
+      "accent": "Ein Ort zum Dazugehören.",
+      "description": "Bei Athena beginnt alles am Tisch. Wir vereinen die hellen, ehrlichen Zutaten Griechenlands mit der unbeschwerten Freude am Teilen—ein langes Mittagessen, das Klingen der Gläser, noch ein Teller für die Mitte.",
+      "welcomeGreek": "Καλώς ήρθατε",
+      "welcome": "Willkommen"
+    },
+    "footer": {
+      "welcome": "Willkommen bei Athena",
+      "madeWithHeart": "MIT HERZ GEMACHT, MIT FILOXENIA SERVIERT"
+    }
+  },
+  "chat": {
+    "sectionLabel": "KI-Menüassistent des Restaurants",
+    "assistantName": "Athena Assistent",
+    "assistantSubtitle": "Fragen Sie nach Gerichten, Zutaten & Preisen",
+    "newChat": "Neuer Chat",
+    "welcomeTitle": "Was möchten Sie entdecken?",
+    "welcomeDescription": "Entdecken Sie unsere Speisekarte, köstliche Gerichte, Zutaten, Preise und Ernährungsoptionen. Ich helfe Ihnen gerne!",
+    "suggestedQuestions": "Vorgeschlagene Fragen",
+    "suggestions": {
+      "showPizza": "Zeig mir die Pizza-Karte",
+      "vegetarian": "Welche vegetarischen Optionen gibt es?",
+      "spicy": "Welche Gerichte sind scharf?",
+      "popular": "Zeig mir die beliebtesten Gerichte"
+    },
+    "input": {
+      "label": "Stellen Sie eine Frage zur Speisekarte",
+      "placeholder": "Fragen Sie nach Gerichten, Zutaten, Preisen...",
+      "send": "Nachricht senden"
+    },
+    "typing": "Der Menü-Assistent schreibt",
+    "messagesLabel": "Konversationsnachrichten",
+    "retry": "Erneut versuchen",
+    "notDelivered": "Nachricht nicht zugestellt",
+    "errors": {
+      "generic": "Beim Abrufen der Antwort ist etwas schiefgelaufen. Bitte versuchen Sie es erneut.",
+      "network": "Der Assistent ist derzeit nicht erreichbar. Bitte prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+      "invalid": "Ihre Nachricht konnte nicht verarbeitet werden. Bitte formulieren Sie sie neu und versuchen Sie es erneut.",
+      "notFound": "Diese Konversation wurde nicht gefunden. Sie können es erneut versuchen oder einen neuen Chat beginnen.",
+      "server": "Der Assistent ist vorübergehend nicht verfügbar. Bitte versuchen Sie es gleich noch einmal."
+    },
+    "image": {
+      "view": "Bild ansehen",
+      "viewLarger": "Bild von {{name}} größer ansehen",
+      "menuItem": "Gericht",
+      "expanded": "Vergrößertes Gerichtbild",
+      "closePreview": "Bildvorschau schließen",
+      "unavailable": "Bild nicht verfügbar.",
+      "unavailableNamed": "Bild von {{name}} ist nicht verfügbar.",
+      "responseTable": "Antworttabelle"
+    }
+  },
+  "menu": {
+    "eyebrow": "Athena Greek Taverna",
+    "title": "Unsere Speisekarte",
+    "subtitle": "Sonnenverwöhnte Aromen, großzügige Teller und ein Hauch von Griechenland—zum Teilen gedacht.",
+    "loading": "Speisekarte wird geladen…",
+    "error": "Die Speisekarte konnte gerade nicht geladen werden. Bitte versuchen Sie es gleich noch einmal.",
+    "retry": "Erneut versuchen",
+    "empty": "Die Speisekarte wird gerade vorbereitet. Bitte schauen Sie bald wieder vorbei.",
+    "all": "Alle",
+    "categories": {
+      "starters": "Vorspeisen",
+      "salads": "Salate",
+      "chicken": "Hähnchen",
+      "meat": "Fleisch",
+      "seafood": "Meeresfrüchte",
+      "pasta": "Pasta",
+      "desserts": "Desserts",
+      "drinks": "Getränke"
+    },
+    "sizes": {
+      "small": "Klein",
+      "large": "Groß"
+    },
+    "available": "Verfügbar",
+    "unavailable": "Derzeit nicht verfügbar",
+    "items": {
+      "chicken-a-la-cream": {
+        "name": "Hähnchen à la Crème",
+        "description": "Saftiges Hähnchen mit Champignons in cremiger weißer Sauce mit Weißwein und Brandy."
+      },
+      "souvlaki-chicken": {
+        "name": "Hähnchen-Souvlaki",
+        "description": "Gegrillte Hähnchenspieße mit grünen Paprika, bunten Paprikaschoten und Zwiebeln."
+      },
+      "chicken-pane": {
+        "name": "Hähnchen Pane",
+        "description": "Panierte und frittierte Hähnchenstücke, außen knusprig und innen zart."
+      },
+      "moussaka": {
+        "name": "Moussaka",
+        "description": "Schichten aus Aubergine, Kartoffeln und Rinderhack, überzogen mit cremiger Béchamelsauce."
+      },
+      "pastitsio": {
+        "name": "Pastitsio",
+        "description": "Penne mit gewürztem Rinderhack, Béchamelsauce und geschmolzenem Mozzarella, goldbraun gebacken."
+      },
+      "stifado": {
+        "name": "Stifado",
+        "description": "Langsam gegarte Rindfleischwürfel mit kleinen Zwiebeln in einer reichhaltigen Weinsauce."
+      },
+      "lamb-chops": {
+        "name": "Lammkoteletts",
+        "description": "Gegrillte Lammkoteletts, perfekt gewürzt, zart und saftig."
+      },
+      "bifteki": {
+        "name": "Bifteki",
+        "description": "Gegrillte Hackfleisch-Patties vom Rind, gefüllt mit Mozzarella, grünen Paprika und Oliven."
+      },
+      "lemon-glazed-salmon": {
+        "name": "Lachs mit Zitronenglasur",
+        "description": "Gegrilltes Atlantiklachsfilet mit frischer Zitronenbuttersauce."
+      },
+      "seafood-ragout": {
+        "name": "Meeresfrüchte-Ragout",
+        "description": "Garnelen, Calamari und Fischfilet in reichhaltiger Tomatensauce, mit geschmolzenem Mozzarella überbacken."
+      },
+      "calamari": {
+        "name": "Calamari",
+        "description": "Goldbraun frittierte, knusprige Calamari mit einer würzigen Dip-Sauce."
+      },
+      "king-prawns-saganaki": {
+        "name": "Königsgarnelen Saganaki",
+        "description": "Königsgarnelen in roter Sauce mit Fetakäse und Ouzo, mit Mozzarella überbacken."
+      }
+    }
+  }
+}
