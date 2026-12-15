@@ -6,3 +6,4 @@ export { default as MessageBubble } from "./MessageBubble";
 export { default as MessageList } from "./MessageList";
 export { default as TypingIndicator } from "./TypingIndicator";
 export { default as UserMessage } from "./UserMessage";
+export { default as WhatsAppAction } from "./WhatsAppAction";

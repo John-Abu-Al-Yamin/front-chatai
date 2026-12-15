@@ -67,7 +67,11 @@
       "showPizza": "Zeig mir die Pizza-Karte",
       "vegetarian": "Welche vegetarischen Optionen gibt es?",
       "spicy": "Welche Gerichte sind scharf?",
-      "popular": "Zeig mir die beliebtesten Gerichte"
+      "popular": "Zeig mir die beliebtesten Gerichte",
+      "reservation": "Tisch reservieren"
+    },
+    "whatsapp": {
+      "contact": "Kontaktieren Sie uns auf WhatsApp"
     },
     "input": {
       "label": "Stellen Sie eine Frage zur Speisekarte",

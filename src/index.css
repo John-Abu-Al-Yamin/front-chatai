@@ -506,6 +506,31 @@ summary,
   transform: translateY(0) scale(0.98);
 }
 
+.whatsapp-action {
+  background: linear-gradient(145deg, #1f9d7a, #128c7e);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  transition:
+    transform var(--transition-base),
+    background-color var(--transition-base),
+    box-shadow var(--transition-base);
+}
+
+.whatsapp-action:hover {
+  background: linear-gradient(145deg, #16866a, #0e786c);
+  box-shadow: 0 8px 18px rgba(18, 140, 126, 0.24);
+  transform: translateY(-2px);
+}
+
+.whatsapp-action:active {
+  box-shadow: 0 3px 8px rgba(18, 140, 126, 0.2);
+  transform: translateY(0) scale(0.98);
+}
+
+.whatsapp-action:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+
 .assistant-mark {
   background: linear-gradient(145deg, #edf6fa, #e3f0f5);
   box-shadow: 0 3px 9px rgba(29, 90, 122, 0.09), inset 0 1px 0 #fff;

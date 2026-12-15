@@ -67,7 +67,11 @@
       "showPizza": "Show me the pizza menu",
       "vegetarian": "What are the vegetarian options?",
       "spicy": "Which dishes are spicy?",
-      "popular": "Show me the most popular dishes"
+      "popular": "Show me the most popular dishes",
+      "reservation": "Book a table"
+    },
+    "whatsapp": {
+      "contact": "Contact us on WhatsApp"
     },
     "input": {
       "label": "Ask a question about the menu",

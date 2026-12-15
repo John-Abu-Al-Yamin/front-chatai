@@ -60,7 +60,24 @@ function normalizeSuggestions(items) {
       return { text, category: typeof item?.category === "string" ? item.category : "general" };
     })
     .filter(Boolean)
-    .slice(0, 4);
+    .slice(0, 5);
+}
+
+function normalizeActions(items) {
+  if (!Array.isArray(items)) return [];
+  return items
+    .filter((item) => item?.type === "whatsapp")
+    .map((item) => ({
+      type: "whatsapp",
+      label: typeof item.label === "string" ? item.label : "",
+      phone: typeof item.phone === "string" ? item.phone : "",
+      message: typeof item.message === "string" ? item.message : "",
+      url: typeof item.url === "string" ? item.url : "",
+    }));
+}
+
+function normalizeIntent(value) {
+  return value === "reservation" || value === "contact_staff" ? value : "none";
 }
 
 /**
@@ -183,6 +200,8 @@ function ChatWindow() {
           images: Array.isArray(result.images) ? result.images : [],
           referencedDishes: Array.isArray(result.referencedDishes) ? result.referencedDishes : [],
           imageRequested: Boolean(result.imageRequested),
+          intent: normalizeIntent(result.intent),
+          actions: normalizeActions(result.actions),
           status: "sent",
         },
       ]);

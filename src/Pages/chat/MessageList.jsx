@@ -10,6 +10,7 @@ const FALLBACK_SUGGESTION_KEYS = [
   "chat.suggestions.vegetarian",
   "chat.suggestions.spicy",
   "chat.suggestions.popular",
+  "chat.suggestions.reservation",
 ];
 
 function SuggestionChips({
@@ -33,7 +34,7 @@ function SuggestionChips({
       {label ? <p className="mb-2 px-1 text-2xs font-semibold uppercase tracking-[0.14em] text-text-subtle">{label}</p> : null}
       <div role="group" aria-label={t("chat.suggestedQuestions")} className="flex flex-wrap gap-2.5">
         {loading
-          ? Array.from({ length: 4 }).map((_, i) => (
+          ? Array.from({ length: 5 }).map((_, i) => (
               <span key={i} className="welcome-prompt-chip h-10 w-32 animate-pulse rounded-full" aria-hidden="true" />
             ))
           : items.map((item) => (
@@ -122,6 +123,7 @@ function MessageList({
                 images={msg.images}
                 referencedDishes={msg.referencedDishes}
                 imageRequested={msg.imageRequested}
+                actions={msg.actions}
               />
             ) : (
               <UserMessage key={msg.id} content={msg.content} isFailed={msg.status === "error"} />

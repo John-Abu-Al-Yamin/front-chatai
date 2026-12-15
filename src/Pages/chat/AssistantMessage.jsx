@@ -7,6 +7,7 @@ import { getLanguageDirection } from "../../i18n";
 import MessageBubble from "./MessageBubble";
 import DishImageGallery from "./DishImageGallery";
 import DishCard from "./DishCard";
+import WhatsAppAction from "./WhatsAppAction";
 
 function groupDishImages(images = []) {
   const groups = [];
@@ -29,7 +30,7 @@ function groupDishImages(images = []) {
   return groups;
 }
 
-function AssistantMessage({ content, language, images, referencedDishes = [], imageRequested = false }) {
+function AssistantMessage({ content, language, images, referencedDishes = [], imageRequested = false, actions = [] }) {
   const { t } = useTranslation();
   const lang = typeof language === "string" && language ? language.split("-")[0].toLowerCase() : null;
   const direction = lang ? getLanguageDirection(lang) : "auto";
@@ -49,6 +50,10 @@ function AssistantMessage({ content, language, images, referencedDishes = [], im
       return true;
     });
   }, [referencedDishes]);
+
+  const whatsappActions = Array.isArray(actions)
+    ? actions.filter((action) => action?.type === "whatsapp")
+    : [];
 
   useEffect(() => {
     return () => {
@@ -134,6 +139,13 @@ function AssistantMessage({ content, language, images, referencedDishes = [], im
             </div>
           ) : null}
         </MessageBubble>
+        {whatsappActions.map((action, index) => (
+          <WhatsAppAction
+            key={`${action.url || action.phone || "whatsapp"}-${index}`}
+            action={action}
+            language={lang}
+          />
+        ))}
         {canCopy ? (
           <div className="mt-1 flex justify-start ps-2">
             <button

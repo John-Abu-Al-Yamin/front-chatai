@@ -67,7 +67,11 @@
       "showPizza": "Montre-moi la carte des pizzas",
       "vegetarian": "Quelles sont les options végétariennes ?",
       "spicy": "Quels plats sont épicés ?",
-      "popular": "Montre-moi les plats les plus populaires"
+      "popular": "Montre-moi les plats les plus populaires",
+      "reservation": "Réserver une table"
+    },
+    "whatsapp": {
+      "contact": "Nous contacter sur WhatsApp"
     },
     "input": {
       "label": "Posez une question sur la carte",
