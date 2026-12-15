@@ -4,13 +4,15 @@ import { LuArrowRight, LuBot, LuMapPin } from "react-icons/lu";
 import tableImage from "../../assets/athena-table.png";
 import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
+import FeedbackSection from "../../components/FeedbackSection";
+import ReviewsSection from "../../components/ReviewsSection";
 
 const Home = () => {
   const { t } = useTranslation();
 
   return (
     <div className="bg-athena-cream">
-      <main className="mx-auto min-h-dvh w-full max-w-7xl overflow-x-clip px-4 text-text-body sm:px-6 lg:px-8">
+      <main className="mx-auto w-full max-w-7xl overflow-x-clip px-4 text-text-body sm:px-6 lg:px-8">
         <Navbar />
 
         {/* Hero */}
@@ -139,8 +141,14 @@ const Home = () => {
           </span>
         </section>
 
-        <Footer />
+        <FeedbackSection />
       </main>
+
+      <ReviewsSection />
+
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+        <Footer />
+      </div>
     </div>
   );
 };

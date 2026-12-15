@@ -13,9 +13,9 @@
     "logoAlt": "Athena Greek Taverna logo",
     "main": "Main navigation",
     "story": "Our story",
-    "table": "The table",
     "menu": "Menu",
-    "tagline": "A little taste of Greece"
+    "tagline": "A little taste of Greece",
+    "askAi": "Ask AI"
   },
   "home": {
     "hero": {
@@ -45,7 +45,14 @@
     },
     "footer": {
       "welcome": "Welcome to Athena",
-      "madeWithHeart": "MADE WITH HEART, SERVED WITH FILOXENIA"
+      "madeWithHeart": "MADE WITH HEART, SERVED WITH FILOXENIA",
+      "tagline": "Authentic Greek flavors, warm hospitality, and a table that always has room for you.",
+      "address": "Downtown, El Gouna, Egypt",
+      "contactTitle": "Contact Us",
+      "contactNote": "Phone numbers are placeholders — replace with the restaurant’s real numbers.",
+      "followTitle": "Follow Us",
+      "followText": "Join us on social media for news, specials, and a taste of Greece.",
+      "rights": "All rights reserved."
     }
   },
   "chat": {
@@ -68,6 +75,7 @@
       "send": "Send message"
     },
     "typing": "Menu assistant is typing",
+    "askAboutDish": "I'd like to know more about {{dish}}.",
     "messagesLabel": "Conversation messages",
     "retry": "Retry",
     "notDelivered": "Message not delivered",
@@ -88,10 +96,18 @@
       "unavailableNamed": "Image of {{name}} is unavailable.",
       "responseTable": "Response table",
       "previous": "Previous image",
-      "next": "Next image"
+      "next": "Next image",
+      "hidePhoto": "Hide photo",
+      "viewPhoto": "View photo",
+      "dishImages": "{{name}} images"
     },
     "suggestionsUnavailable": "Suggestions are unavailable right now. You can still type your question below.",
-    "followUpLabel": "You might also ask"
+    "followUpLabel": "You might also ask",
+    "goToMenu": "Go to Menu",
+    "home": "Home",
+    "copy": "Copy",
+    "copyMessage": "Copy message",
+    "copied": "Copied!"
   },
   "menu": {
     "eyebrow": "Athena Greek Taverna",
@@ -118,6 +134,7 @@
     },
     "available": "Available",
     "unavailable": "Currently unavailable",
+    "askAi": "Ask AI About This Dish",
     "items": {
       "chicken-a-la-cream": {
         "name": "Chicken À La Cream",
@@ -185,5 +202,63 @@
       "sauce": "Sauce",
       "cookingStyle": "Style"
     }
+  },
+  "feedback": {
+    "eyebrow": "Guest Feedback",
+    "title": "Share Your Experience",
+    "subtitle": "Your voice helps us make every visit to Athena more memorable. Leave a review or send us a private note.",
+    "optional": "optional",
+    "reviews": {
+      "label": "Customer Reviews",
+      "title": "Rate Your Visit",
+      "averageLabel": "Average rating",
+      "rateLabel": "Your rating",
+      "messageLabel": "Your review",
+      "placeholder": "Tell us about your meal, the service, or your favorite dish...",
+      "messageHint": "Share a genuine experience.",
+      "ratingRequired": "Please select a star rating.",
+      "messageRequired": "Please write a short review.",
+      "messageTooLong": "Review must be {max} characters or less.",
+      "submit": "Submit Review",
+      "success": "Thank you! Your review was submitted successfully.",
+      "error": "We couldn't submit your review right now. Please try again.",
+      "recentTitle": "Recent reviews",
+      "loading": "Loading reviews…",
+      "loadError": "Reviews couldn't be loaded right now.",
+      "emptyTitle": "No reviews yet",
+      "emptyText": "Be the first to share your experience at Athena.",
+      "countOne": "review",
+      "countMany": "reviews",
+      "movedNote": "Read what our guests are saying in the reviews section below."
+    },
+    "complaints": {
+      "label": "Complaints & Feedback",
+      "title": "Send Us a Message",
+      "description": "Have a concern, suggestion, or compliment? Send us a message and our team will review it carefully.",
+      "nameLabel": "Your name",
+      "namePlaceholder": "Your name",
+      "contactLabel": "Email or phone number",
+      "contactPlaceholder": "How can we reach you?",
+      "typeLabel": "Message type",
+      "types": {
+        "feedback": "Feedback",
+        "complaint": "Complaint"
+      },
+      "messageLabel": "Message",
+      "messagePlaceholder": "Please share your feedback or complaint...",
+      "messageHint": "Please include as much detail as you can.",
+      "messageRequired": "Please enter your message.",
+      "messageTooLong": "Message must be {max} characters or less.",
+      "submit": "Send Message",
+      "success": "Thank you! Your message was received. We'll look into it.",
+      "error": "We couldn't send your message right now. Please try again."
+    }
+  },
+  "reviewsSection": {
+    "title": "What Our Guests Say",
+    "subtitle": "Real stories from guests who shared a table with us.",
+    "guest": "Our Guest",
+    "prev": "Previous reviews",
+    "next": "Next reviews"
   }
 }

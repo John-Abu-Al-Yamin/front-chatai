@@ -1,8 +1,10 @@
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router";
 import {
   LuCircleAlert,
   LuRefreshCw,
+  LuSparkles,
   LuUtensilsCrossed,
 } from "react-icons/lu";
 import { useMenu } from "../../hooks/useMenu";
@@ -105,6 +107,7 @@ function formatPreparation(preparation, t) {
 
 function Menu() {
   const { t, i18n } = useTranslation();
+  const navigate = useNavigate();
   const { data, isLoading, isError, refetch } = useMenu();
   const [activeCategory, setActiveCategory] = useState("all");
 
@@ -334,12 +337,23 @@ function Menu() {
                             <p className="text-2xs text-text-subtle">{t("menu.allergensUnverified")}</p>
                           ) : null}
 
-                          <div className="mt-auto flex flex-wrap gap-2 pt-1">
+                          <div className="mt-auto flex flex-col items-start gap-2.5 pt-1">
                             {toText(item.size) ? (
                               <span className="inline-flex w-fit items-center rounded-pill bg-primary-tint px-2.5 py-1 text-2xs font-semibold uppercase tracking-widest text-primary">
                                 {t(`menu.sizes.${toText(item.size)}`, { defaultValue: toText(item.size) })}
                               </span>
                             ) : null}
+                            <button
+                              type="button"
+                              onClick={() => {
+                                const dishId = item._id || item.name;
+                                navigate(`/Chat?dishId=${encodeURIComponent(String(dishId))}`);
+                              }}
+                              className="inline-flex w-full items-center justify-center gap-2 rounded-control border border-border-strong bg-surface px-3.5 py-2.5 text-sm-plus font-semibold text-text-heading transition-colors duration-200 hover:border-athena-gold hover:bg-surface-hover active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-athena-gold/50 cursor-pointer"
+                            >
+                              <LuSparkles className="size-4 shrink-0 text-primary" aria-hidden="true" />
+                              <span>{t("menu.askAi")}</span>
+                            </button>
                           </div>
                         </div>
                       </article>

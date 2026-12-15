@@ -1,6 +1,8 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useSearchParams } from "react-router";
 import { useWelcomeSuggestions } from "../../hooks/useChat";
+import { useMenu } from "../../hooks/useMenu";
 import { sendMessage } from "../../api/chat.api";
 import ChatHeader from "./ChatHeader";
 import ChatInput from "./ChatInput";
@@ -74,6 +76,15 @@ function ChatWindow() {
     isError: isWelcomeError,
   } = useWelcomeSuggestions(appLanguage);
 
+  const [searchParams, setSearchParams] = useSearchParams();
+  const dishId = searchParams.get("dishId");
+  const { data: menuData, isLoading: isMenuLoading } = useMenu({ enabled: Boolean(dishId) });
+  const preselectedDish = useMemo(() => {
+    if (!dishId) return null;
+    const items = Array.isArray(menuData?.data) ? menuData.data : [];
+    return items.find((item) => String(item._id) === dishId || item.name === dishId) || null;
+  }, [dishId, menuData]);
+
   const [conversationId, setConversationId] = useState(null);
   const [messages, setMessages] = useState([]);
   const [errorMessage, setErrorMessage] = useState(null);
@@ -86,6 +97,7 @@ function ChatWindow() {
   const sessionIdRef = useRef(0);
   const messageSeqRef = useRef(0);
   const abortControllerRef = useRef(null);
+  const autoAskStartedRef = useRef(false);
 
   useEffect(() => {
     const viewport = window.visualViewport;
@@ -218,6 +230,24 @@ function ChatWindow() {
     void sendRequest({ text: trimmed, messageId, activeConversationId: conversationId });
     return true;
   };
+
+  useEffect(() => {
+    if (!dishId || autoAskStartedRef.current) return undefined;
+    if (isMenuLoading && !menuData) return undefined;
+
+    const timer = setTimeout(() => {
+      if (autoAskStartedRef.current) return;
+      autoAskStartedRef.current = true;
+      setSearchParams({}, { replace: true });
+
+      if (!preselectedDish) return;
+
+      const question = t("chat.askAboutDish", { dish: preselectedDish.name });
+      handleSendMessage(question);
+    }, 0);
+
+    return () => clearTimeout(timer);
+  }, [dishId, isMenuLoading, menuData, preselectedDish, setSearchParams, t, handleSendMessage]);
 
   const handleRetry = () => {
     if (!failedMessage || isPending || isSubmittingRef.current) return;

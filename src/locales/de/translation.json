@@ -13,9 +13,9 @@
     "logoAlt": "Logo der Athena Greek Taverna",
     "main": "Hauptnavigation",
     "story": "Unsere Geschichte",
-    "ask Ai": "Die Tafel",
     "menu": "Speisekarte",
-    "tagline": "Ein Hauch von Griechenland"
+    "tagline": "Ein Hauch von Griechenland",
+    "askAi": "KI fragen"
   },
   "home": {
     "hero": {
@@ -45,7 +45,14 @@
     },
     "footer": {
       "welcome": "Willkommen bei Athena",
-      "madeWithHeart": "MIT HERZ GEMACHT, MIT FILOXENIA SERVIERT"
+      "madeWithHeart": "MIT HERZ GEMACHT, MIT FILOXENIA SERVIERT",
+      "tagline": "Authentische griechische Aromen, herzliche Gastfreundschaft und ein Tisch, an dem immer Platz für Sie ist.",
+      "address": "Downtown, El Gouna, Ägypten",
+      "contactTitle": "Kontakt",
+      "contactNote": "Telefonnummern sind Platzhalter — bitte durch die echten Restaurantnummern ersetzen.",
+      "followTitle": "Folgen Sie uns",
+      "followText": "Folgen Sie uns in den sozialen Medien für Neuigkeiten, Angebote und einen Geschmack von Griechenland.",
+      "rights": "Alle Rechte vorbehalten."
     }
   },
   "chat": {
@@ -68,6 +75,7 @@
       "send": "Nachricht senden"
     },
     "typing": "Der Menü-Assistent schreibt",
+    "askAboutDish": "Ich möchte mehr über {{dish}} erfahren.",
     "messagesLabel": "Konversationsnachrichten",
     "retry": "Erneut versuchen",
     "notDelivered": "Nachricht nicht zugestellt",
@@ -88,10 +96,18 @@
       "unavailableNamed": "Bild von {{name}} ist nicht verfügbar.",
       "responseTable": "Antworttabelle",
       "previous": "Vorheriges Bild",
-      "next": "Nächstes Bild"
+      "next": "Nächstes Bild",
+      "hidePhoto": "Foto ausblenden",
+      "viewPhoto": "Foto anzeigen",
+      "dishImages": "Bilder von {{name}}"
     },
     "suggestionsUnavailable": "Vorschläge sind gerade nicht verfügbar. Sie können Ihre Frage unten trotzdem eingeben.",
-    "followUpLabel": "Das könnte Sie auch interessieren"
+    "followUpLabel": "Das könnte Sie auch interessieren",
+    "goToMenu": "Zur Speisekarte",
+    "home": "Startseite",
+    "copy": "Kopieren",
+    "copyMessage": "Nachricht kopieren",
+    "copied": "Kopiert!"
   },
   "menu": {
     "eyebrow": "Athena Greek Taverna",
@@ -118,6 +134,7 @@
     },
     "available": "Verfügbar",
     "unavailable": "Derzeit nicht verfügbar",
+    "askAi": "KI nach dieser Speise fragen",
     "items": {
       "chicken-a-la-cream": {
         "name": "Hähnchen à la Crème",
@@ -185,5 +202,63 @@
       "sauce": "Sauce",
       "cookingStyle": "Stil"
     }
+  },
+  "feedback": {
+    "eyebrow": "Gästefeedback",
+    "title": "Teilen Sie Ihre Erfahrung",
+    "subtitle": "Ihr Feedback hilft uns, jeden Besuch im Athena noch schöner zu machen. Hinterlassen Sie eine Bewertung oder senden Sie uns eine Nachricht.",
+    "optional": "optional",
+    "reviews": {
+      "label": "Kundenbewertungen",
+      "title": "Bewerten Sie Ihren Besuch",
+      "averageLabel": "Durchschnittliche Bewertung",
+      "rateLabel": "Ihre Bewertung",
+      "messageLabel": "Ihre Rezension",
+      "placeholder": "Erzählen Sie uns von Ihrem Essen, dem Service oder Ihrem Lieblingsgericht...",
+      "messageHint": "Teilen Sie eine echte Erfahrung.",
+      "ratingRequired": "Bitte wählen Sie eine Sternebewertung.",
+      "messageRequired": "Bitte schreiben Sie eine kurze Bewertung.",
+      "messageTooLong": "Die Bewertung darf höchstens {max} Zeichen lang sein.",
+      "submit": "Bewertung senden",
+      "success": "Vielen Dank! Ihre Bewertung wurde erfolgreich gesendet.",
+      "error": "Ihre Bewertung konnte gerade nicht gesendet werden. Bitte versuchen Sie es erneut.",
+      "recentTitle": "Neueste Bewertungen",
+      "loading": "Bewertungen werden geladen…",
+      "loadError": "Bewertungen konnten gerade nicht geladen werden.",
+      "emptyTitle": "Noch keine Bewertungen",
+      "emptyText": "Seien Sie der Erste, der seine Erfahrung im Athena teilt.",
+      "countOne": "Bewertung",
+      "countMany": "Bewertungen",
+      "movedNote": "Lesen Sie, was unsere Gäste im Bewertungsbereich unten sagen."
+    },
+    "complaints": {
+      "label": "Beschwerden & Feedback",
+      "title": "Senden Sie uns eine Nachricht",
+      "description": "Haben Sie ein Anliegen, einen Vorschlag oder ein Lob? Senden Sie uns eine Nachricht — wir kümmern uns darum.",
+      "nameLabel": "Ihr Name",
+      "namePlaceholder": "Ihr Name",
+      "contactLabel": "E-Mail oder Telefonnummer",
+      "contactPlaceholder": "Wie können wir Sie erreichen?",
+      "typeLabel": "Art der Nachricht",
+      "types": {
+        "feedback": "Feedback",
+        "complaint": "Beschwerde"
+      },
+      "messageLabel": "Nachricht",
+      "messagePlaceholder": "Bitte teilen Sie uns Ihr Feedback oder Ihre Beschwerde mit...",
+      "messageHint": "Bitte geben Sie so viele Details wie möglich an.",
+      "messageRequired": "Bitte geben Sie Ihre Nachricht ein.",
+      "messageTooLong": "Die Nachricht darf höchstens {max} Zeichen lang sein.",
+      "submit": "Nachricht senden",
+      "success": "Vielen Dank! Ihre Nachricht ist bei uns eingegangen.",
+      "error": "Ihre Nachricht konnte gerade nicht gesendet werden. Bitte versuchen Sie es erneut."
+    }
+  },
+  "reviewsSection": {
+    "title": "Was unsere Gäste sagen",
+    "subtitle": "Echte Geschichten von Gästen, die mit uns am Tisch saßen.",
+    "guest": "Unser Gast",
+    "prev": "Vorherige Bewertungen",
+    "next": "Nächste Bewertungen"
   }
 }

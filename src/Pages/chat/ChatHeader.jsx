@@ -1,9 +1,10 @@
 import { useTranslation } from "react-i18next";
-import { LuPlus } from "react-icons/lu";
+import { Link } from "react-router";
+import { LuHouse, LuPlus, LuUtensilsCrossed } from "react-icons/lu";
 import LanguageSwitcher from "../../components/LanguageSwitcher";
 import logo from "../../assets/logo.png";
 /**
- * Clean, minimal header showing the restaurant AI assistant identity and New Chat action.
+ * Clean, minimal header showing the restaurant AI assistant identity and chat navigation/actions.
  */
 function ChatHeader({ onNewChat, canReset = false, isPending = false }) {
   const { t } = useTranslation();
@@ -15,7 +16,7 @@ function ChatHeader({ onNewChat, canReset = false, isPending = false }) {
           src={logo}
           alt=""
           aria-hidden="true"
-          className="h-11 w-11 rounded-full object-cover"
+          className="h-11 w-11 shrink-0 rounded-full object-cover"
           width={40}
           height={40}
         />
@@ -26,10 +27,27 @@ function ChatHeader({ onNewChat, canReset = false, isPending = false }) {
           <p className="truncate text-xs-plus text-text-muted">
             {t("chat.assistantSubtitle")}
           </p>
+          <nav aria-label={t("nav.main")} className="mt-2 flex items-center gap-2">
+            <Link
+              to="/Menu"
+              className="chat-nav-button inline-flex min-h-9 items-center gap-1.5 rounded-control border border-border bg-surface px-2.5 py-1.5 text-xs font-semibold text-text-heading no-underline hover:border-athena-gold hover:bg-surface-hover"
+            >
+              <LuUtensilsCrossed className="size-3.5 shrink-0 text-athena-gold" aria-hidden="true" />
+              <span className="hidden sm:inline">{t("chat.goToMenu", { defaultValue: "Go to Menu" })}</span>
+              <span className="sm:hidden">{t("common.menu", { defaultValue: "Menu" })}</span>
+            </Link>
+            <Link
+              to="/"
+              className="chat-nav-button inline-flex min-h-9 items-center gap-1.5 rounded-control border border-border bg-surface px-2.5 py-1.5 text-xs font-semibold text-text-heading no-underline hover:border-athena-gold hover:bg-surface-hover"
+            >
+              <LuHouse className="size-3.5 shrink-0 text-athena-gold" aria-hidden="true" />
+              <span>{t("chat.home", { defaultValue: "Home" })}</span>
+            </Link>
+          </nav>
         </div>
       </div>
 
-      <div className="flex shrink-0 items-center gap-2">
+      <div className="flex shrink-0 items-center gap-2 self-start sm:self-center">
         <LanguageSwitcher compact />
 
         <button

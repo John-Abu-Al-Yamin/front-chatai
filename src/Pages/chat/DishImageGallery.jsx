@@ -165,7 +165,7 @@ function DishImageGallery({ dishName, images = [], showTitle = true }) {
       <div
         ref={trackRef}
         className={`assistant-image-gallery ${safeImages.length === 1 ? "assistant-image-gallery-single" : "assistant-image-gallery-carousel"}`}
-        aria-label={dishName ? `${dishName} images` : t("chat.image.menuItem")}
+        aria-label={dishName ? t("chat.image.dishImages", { name: dishName, defaultValue: `${dishName} images` }) : t("chat.image.menuItem")}
       >
         {safeImages.map((image, index) => (
           <div className="assistant-image-slide" key={`${image.url}-${index}`}>

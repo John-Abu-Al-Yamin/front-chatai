@@ -6,6 +6,7 @@ function MessageBubble({
   dir = "auto",
   lang,
   children,
+  className = "",
 }) {
   const isUser = variant === "user";
 
@@ -15,7 +16,7 @@ function MessageBubble({
 
   return (
     <div
-      className={`message-enter min-w-0 max-w-[88%] px-bubble-x py-bubble-y text-body leading-description sm:max-w-[78%] ${bubbleClasses}`}
+      className={`message-enter min-w-0 max-w-[88%] px-bubble-x py-bubble-y text-body leading-description sm:max-w-[78%] ${bubbleClasses} ${className}`.trim()}
     >
       <div
         dir={dir}
