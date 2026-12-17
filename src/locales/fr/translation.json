@@ -264,5 +264,65 @@
     "guest": "Notre client",
     "prev": "Avis précédents",
     "next": "Avis suivants"
+  },
+  "restaurantInfo": {
+    "eyebrow": "Nous rendre visite",
+    "title": "Horaires & Moments Live",
+    "subtitle": "Planifiez votre visite et découvrez ce qui se passe chez Athena.",
+    "loading": "Chargement des informations du restaurant…",
+    "error": "Impossible de charger les informations du restaurant pour le moment.",
+    "retry": "Réessayer",
+    "days": {
+      "Sunday": "Dimanche",
+      "Monday": "Lundi",
+      "Tuesday": "Mardi",
+      "Wednesday": "Mercredi",
+      "Thursday": "Jeudi",
+      "Friday": "Vendredi",
+      "Saturday": "Samedi"
+    },
+    "hours": {
+      "label": "Horaires d'ouverture",
+      "title": "Ouvert chaque semaine",
+      "today": "Aujourd'hui",
+      "closed": "Fermé",
+      "unavailable": "Horaires indisponibles",
+      "empty": "Les horaires ne sont pas disponibles pour le moment."
+    },
+    "activities": {
+      "label": "Activités récurrentes",
+      "title": "Nos activités hebdomadaires",
+      "performer": "Artiste",
+      "musicType": "Musique",
+      "atmosphere": "Ambiance",
+      "additionalInfo": "Informations complémentaires",
+      "freeEntry": "Entrée gratuite",
+      "paidEntry": "Entrée payante : {{amount}}",
+      "reservationRequired": "Réservation requise",
+      "noReservation": "Sans réservation",
+      "empty": "Aucune activité récurrente pour le moment."
+    },
+    "activityContent": {
+      "tuesday-live-music": {
+        "name": "Musique live du mardi"
+      },
+      "live-music-every-tuesday-at-the-restaurant": {
+        "description": "Musique live chaque mardi au restaurant."
+      },
+      "live-singer": {
+        "performer": "Chanteur live"
+      },
+      "greek-and-international-music": {
+        "musicType": "Musique grecque et internationale"
+      },
+      "relaxing-evening-atmosphere": {
+        "atmosphere": "Atmosphère détendue du soir"
+      }
+    },
+    "events": {
+      "label": "Événements spéciaux",
+      "title": "Événements à venir",
+      "untitled": "Événement spécial"
+    }
   }
 }

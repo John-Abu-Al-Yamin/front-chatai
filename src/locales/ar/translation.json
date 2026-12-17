@@ -264,5 +264,65 @@
     "guest": "أحد ضيوفنا",
     "prev": "التقييمات السابقة",
     "next": "التقييمات التالية"
+  },
+  "restaurantInfo": {
+    "eyebrow": "زورونا",
+    "title": "ساعات العمل والفعاليات",
+    "subtitle": "خطط لزيارتك واكتشف ما يحدث في أثينا.",
+    "loading": "جارٍ تحميل معلومات المطعم…",
+    "error": "تعذر تحميل معلومات المطعم الآن.",
+    "retry": "حاول مرة أخرى",
+    "days": {
+      "Sunday": "الأحد",
+      "Monday": "الاثنين",
+      "Tuesday": "الثلاثاء",
+      "Wednesday": "الأربعاء",
+      "Thursday": "الخميس",
+      "Friday": "الجمعة",
+      "Saturday": "السبت"
+    },
+    "hours": {
+      "label": "ساعات العمل",
+      "title": "مفتوحون طوال الأسبوع",
+      "today": "اليوم",
+      "closed": "مغلق",
+      "unavailable": "الساعات غير متاحة",
+      "empty": "ساعات العمل غير متاحة حالياً."
+    },
+    "activities": {
+      "label": "أنشطة أسبوعية",
+      "title": "فعالياتنا الأسبوعية",
+      "performer": "الفنان",
+      "musicType": "الموسيقى",
+      "atmosphere": "الأجواء",
+      "additionalInfo": "معلومات إضافية",
+      "freeEntry": "دخول مجاني",
+      "paidEntry": "دخول مدفوع: {{amount}}",
+      "reservationRequired": "الحجز مطلوب",
+      "noReservation": "لا حاجة للحجز",
+      "empty": "لا توجد أنشطة أسبوعية حالياً."
+    },
+    "activityContent": {
+      "tuesday-live-music": {
+        "name": "موسيقى حية يوم الثلاثاء"
+      },
+      "live-music-every-tuesday-at-the-restaurant": {
+        "description": "موسيقى حية كل ثلاثاء في المطعم."
+      },
+      "live-singer": {
+        "performer": "مغنٍ حي"
+      },
+      "greek-and-international-music": {
+        "musicType": "موسيقى يونانية ودولية"
+      },
+      "relaxing-evening-atmosphere": {
+        "atmosphere": "أجواء مسائية مريحة"
+      }
+    },
+    "events": {
+      "label": "فعاليات خاصة",
+      "title": "الفعاليات القادمة",
+      "untitled": "فعالية خاصة"
+    }
   }
 }

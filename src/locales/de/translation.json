@@ -264,5 +264,65 @@
     "guest": "Unser Gast",
     "prev": "Vorherige Bewertungen",
     "next": "Nächste Bewertungen"
+  },
+  "restaurantInfo": {
+    "eyebrow": "Besuchen Sie uns",
+    "title": "Öffnungszeiten & Live-Momente",
+    "subtitle": "Planen Sie Ihren Besuch und entdecken Sie, was bei Athena passiert.",
+    "loading": "Restaurantinformationen werden geladen…",
+    "error": "Restaurantinformationen konnten derzeit nicht geladen werden.",
+    "retry": "Erneut versuchen",
+    "days": {
+      "Sunday": "Sonntag",
+      "Monday": "Montag",
+      "Tuesday": "Dienstag",
+      "Wednesday": "Mittwoch",
+      "Thursday": "Donnerstag",
+      "Friday": "Freitag",
+      "Saturday": "Samstag"
+    },
+    "hours": {
+      "label": "Öffnungszeiten",
+      "title": "Jede Woche geöffnet",
+      "today": "Heute",
+      "closed": "Geschlossen",
+      "unavailable": "Zeiten nicht verfügbar",
+      "empty": "Öffnungszeiten sind derzeit nicht verfügbar."
+    },
+    "activities": {
+      "label": "Regelmäßige Aktivitäten",
+      "title": "Unsere wöchentlichen Aktivitäten",
+      "performer": "Künstler",
+      "musicType": "Musik",
+      "atmosphere": "Atmosphäre",
+      "additionalInfo": "Zusätzliche Informationen",
+      "freeEntry": "Freier Eintritt",
+      "paidEntry": "Eintritt: {{amount}}",
+      "reservationRequired": "Reservierung erforderlich",
+      "noReservation": "Keine Reservierung nötig",
+      "empty": "Derzeit keine regelmäßigen Aktivitäten."
+    },
+    "activityContent": {
+      "tuesday-live-music": {
+        "name": "Live-Musik am Dienstag"
+      },
+      "live-music-every-tuesday-at-the-restaurant": {
+        "description": "Jeden Dienstag Live-Musik im Restaurant."
+      },
+      "live-singer": {
+        "performer": "Live-Sänger"
+      },
+      "greek-and-international-music": {
+        "musicType": "Griechische und internationale Musik"
+      },
+      "relaxing-evening-atmosphere": {
+        "atmosphere": "Entspannte Abendatmosphäre"
+      }
+    },
+    "events": {
+      "label": "Besondere Events",
+      "title": "Kommende Events",
+      "untitled": "Besonderes Event"
+    }
   }
 }

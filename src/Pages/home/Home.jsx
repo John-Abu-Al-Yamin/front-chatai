@@ -6,6 +6,7 @@ import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
 import FeedbackSection from "../../components/FeedbackSection";
 import ReviewsSection from "../../components/ReviewsSection";
+import RestaurantInfoSection from "../../components/RestaurantInfoSection";
 
 const Home = () => {
   const { t } = useTranslation();
@@ -141,6 +142,7 @@ const Home = () => {
           </span>
         </section>
 
+        <RestaurantInfoSection />
         <FeedbackSection />
       </main>
 

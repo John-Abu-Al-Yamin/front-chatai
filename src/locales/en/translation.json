@@ -264,5 +264,65 @@
     "guest": "Our Guest",
     "prev": "Previous reviews",
     "next": "Next reviews"
+  },
+  "restaurantInfo": {
+    "eyebrow": "Visit Us",
+    "title": "Hours & Live Moments",
+    "subtitle": "Plan your visit and discover what’s happening at Athena.",
+    "loading": "Loading restaurant information…",
+    "error": "We couldn't load restaurant information right now.",
+    "retry": "Try again",
+    "days": {
+      "Sunday": "Sunday",
+      "Monday": "Monday",
+      "Tuesday": "Tuesday",
+      "Wednesday": "Wednesday",
+      "Thursday": "Thursday",
+      "Friday": "Friday",
+      "Saturday": "Saturday"
+    },
+    "hours": {
+      "label": "Working Hours",
+      "title": "Open Every Week",
+      "today": "Today",
+      "closed": "Closed",
+      "unavailable": "Hours unavailable",
+      "empty": "Working hours are not available right now."
+    },
+    "activities": {
+      "label": "Recurring Activities",
+      "title": "Our Weekly Activities",
+      "performer": "Performer",
+      "musicType": "Music",
+      "atmosphere": "Atmosphere",
+      "additionalInfo": "Additional info",
+      "freeEntry": "Free Entry",
+      "paidEntry": "Paid entry: {{amount}}",
+      "reservationRequired": "Reservation required",
+      "noReservation": "No reservation needed",
+      "empty": "No recurring activities at the moment."
+    },
+    "activityContent": {
+      "tuesday-live-music": {
+        "name": "Tuesday Live Music"
+      },
+      "live-music-every-tuesday-at-the-restaurant": {
+        "description": "Live music every Tuesday at the restaurant."
+      },
+      "live-singer": {
+        "performer": "Live Singer"
+      },
+      "greek-and-international-music": {
+        "musicType": "Greek and International Music"
+      },
+      "relaxing-evening-atmosphere": {
+        "atmosphere": "Relaxing evening atmosphere"
+      }
+    },
+    "events": {
+      "label": "Special Events",
+      "title": "Upcoming Events",
+      "untitled": "Special event"
+    }
   }
 }
