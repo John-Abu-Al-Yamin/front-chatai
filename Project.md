@@ -307,4 +307,70 @@ Do not implement:
 - User profiles.
 - Conversation history sidebar.
 - Retrieving old conversations.
-- Multiple saved
+
+---
+
+## 7. Actual Implementation (Current Codebase)
+
+The frontend codebase has evolved beyond the original chat-only MVP. The current implementation is a React/Vite app with a landing page, menu page, AI chat page, reviews/feedback, and multi-language support. The heading above remains a historical requirements document; this section reflects the code that is actually present.
+
+### Implemented Routes and Pages
+
+- `/` — `Home` page:
+  - Hero/story sections, navbar, footer.
+  - `RestaurantInfoSection` (backend `GET /api/restaurant-info`) for working hours, recurring weekly activities, and optional events.
+  - `FeedbackSection` with review form (`POST /api/reviews`) and feedback/complaint form (`POST /api/feedback`).
+  - `ReviewsSection` (backend `GET /api/reviews`) with average rating and Swiper carousel.
+- `/Menu` — `Menu` page:
+  - Loads `GET /api/menu` via React Query.
+  - Category filters, menu cards, image/preparation/dietary/allergen display when data exists.
+  - "Ask AI" button navigates to `/Chat?dishId=<id>`.
+- `/Chat` — `ChatWindow`:
+  - Implements the AI assistant chat experience described in earlier sections, with menu assistant identity, suggestions, conversations, loading/error states, retry, and new-chat reset.
+
+### Chat Implementation Details
+
+- Conversation ID is stored in React component state within `ChatWindow` (not `localStorage`). It is sent as `conversationId` in `POST /api/chat` payloads and reused for follow-up messages in the same page session.
+- New chat resets local state and aborts in-flight requests; it does not delete backend conversations.
+- A page refresh starts a fresh chat session (no conversation-history retrieval endpoint is used).
+- Sending is implemented via controlled `textarea` (`ChatInput`): trims input, blocks empty/whitespace-only messages, max length 2000, Enter sends unless Shift is held, and duplicate submissions are blocked while pending.
+- User messages are added immediately. On success, the assistant reply and returned metadata (language, images, referenced dishes, intent, actions, suggestions) are appended.
+- On failure (network/400/404/5xx), localized friendly errors are displayed and failed messages can be retried.
+- `AbortError` / axios cancellation is handled without showing a false error.
+- Dish deep-link `?dishId=<id>` loads menu data, finds the dish (by `_id` or name), auto-sends a localized "I'd like to know more about {{dish}}" question once, and clears the query string.
+- Welcome suggestions come from `GET /api/chat/welcome` (with `Accept-Language` header) and post-reply suggestions come from the chat response; the UI normalizes/dedupes/limits them (initial up to 5, follow-up up to 3). Localized fallback suggestion chips are used when API suggestions are unavailable/empty.
+
+### Assistant Message Rendering
+
+- Assistant replies are rendered as Markdown with GFM support (`react-markdown` + `remark-gfm`) and safe link attributes.
+- Table responses use a scrollable wrapper; markdown `img` elements are suppressed.
+- Images are rendered through `DishImageGallery` / `DishCard` when response `images` or `referencedDishes` include real menu images.
+- Copy-to-clipboard is available for assistant messages.
+- WhatsApp action buttons are shown for backend `actions` entries with `type: "whatsapp"`.
+- Direction is applied based on returned message language (`rtl` for Arabic).
+
+### Frontend Architecture
+
+- Bootstrap (`src/main.jsx`): `BrowserRouter`, React Query `QueryClientProvider`, i18n init, Sonner `Toaster`.
+- Routing (`src/App.jsx`): routes for `/`, `/Chat`, `/Menu` and document title/description sync via translations.
+- API layer (`src/api/`): shared Axios instance with `baseURL = import.meta.env.VITE_API_URL`, 30s default timeout (chat uses 60s).
+- Hooks (`src/hooks/`): React Query wrappers for chat mutation, welcome suggestions, menu, reviews/feedback mutations, and restaurant info.
+- Styling: Tailwind CSS 4 via Vite plugin plus custom design tokens and component styles in `src/index.css`.
+- UI components: `Navbar`, `Footer`, `LanguageSwitcher`, `RestaurantInfoSection`, `FeedbackSection`, `ReviewsSection`, and chat-specific components under `src/Pages/chat/`.
+
+### i18n
+
+- Supported UI locales: English (`en`), Arabic (`ar`), German (`de`), French (`fr`).
+- Language selection is persisted in `localStorage` under `athena-language`; document `lang`/`dir` are synchronized (`rtl` for Arabic).
+- Chat response language comes from the backend and controls assistant message direction.
+
+### Environment / Scripts
+
+- Required env var: `VITE_API_URL` (example: `http://localhost:5000/api`).
+- Scripts: `npm run dev`, `npm run build`, `npm run lint`, `npm run preview`. Note: the defined `npm run build` script (`tsc -b && vite build`) currently fails because no `tsconfig.json` exists in the frontend project.
+
+### Out of Scope (Still Not Implemented)
+
+- Customer registration/login, user profiles, conversation history sidebar, retrieval of old conversations from the frontend, multiple saved conversations, payments, or food ordering.
+- No local AI logic, translation of assistant responses, or hard-coded menu answers in the chat UI.
+
